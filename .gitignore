@@ -1,0 +1,7 @@
+# WebStorm / PhpStorm
+.idea/
+.idea
+
+package-lock.json
+node_modules/
+node_modules/console-control-strings/README.md~

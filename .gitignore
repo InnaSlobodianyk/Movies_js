@@ -1,7 +1,7 @@
 # WebStorm / PhpStorm
 .idea/
 .idea
-dist/
+dist/*
 dist
 
 package-lock.json

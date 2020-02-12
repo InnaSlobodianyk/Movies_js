@@ -8,7 +8,33 @@
     <title>Movies</title>
 </head>
 <body class="site">
-    <header class="header"></header>
+    <header class="header d-flex align-items-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-5 col-lg-3">
+                    <a href="#" class="header-logo d-block">
+                        <img src="/images/movierise-logo.png" alt="logo-movierise">
+                    </a>
+                </div>
+                <div class="col-12 col-md-7 col-lg-9 d-flex align-items-center justify-content-md-end">
+                    <form class="search form-inline justify-content-end">
+                        <input class="search-field form-control form-control-sm form-control-underline" type="text"
+                               placeholder="Search"
+                               aria-label="Search">
+                        <button type="submit" class="btn btn-small">
+                            <i class="fa fa-search text-white"></i>
+                        </button>
+                    </form>
+                    <nav class="menu" role="navigation">
+                        <a href="#" class="menu-link">
+                            <i class="fa fa-bookmark"></i>
+                            <span class="menu-link-name">Favorites</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
     <main class="content"></main>
     <footer class="footer"></footer>
 </body>

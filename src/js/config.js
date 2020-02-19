@@ -1,0 +1,1 @@
+export const key = 'cd3699c761a5e911cae4040d0707d8c4'; // https://api.themoviedb.org/3/movie/550?api_key=cd3699c761a5e911cae4040d0707d8c4

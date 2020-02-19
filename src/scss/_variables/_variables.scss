@@ -23,15 +23,16 @@ $white:                         #fff;
 
 $base-blue:                     #47c3f0;
 $base-dark-grey:                #242b2d;
+$base-light-grey:               #f5f6f6;
 
 // Body
 //
 // Settings for the `<body>` element.
 
-$body-bg:                   $white;
-$body-color:                $black;
+$body-bg:                       $white;
+$body-color:                    $black;
 
-$animation-effect:			ease-out;
-$animation-speed:			.3s;
+$animation-effect:			    ease-out;
+$animation-speed:			    0.3s;
 
-$border-radius:             6px;
+$border-radius:                 6px;

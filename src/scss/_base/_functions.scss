@@ -1,18 +1,4 @@
-/// colors black & white
-/// @example scss - Usage
-///   .my-class {
-///     background: black(0.15);
-///     color: white(0.9);
-///   }
-
-/// any colors
-/// @example scss - Usage
-/// .my-class {
-///     background: colorOpacity(red, 0.5);
-///     color: colorOpacity($base-color, 0.35);
-// }
-
-
+// Black & white colors opacity function
 @function black($opacity){
   @return rgba(black, $opacity);
 }
@@ -21,6 +7,7 @@
   @return rgba(white, $opacity);
 }
 
+// Colors opacity function
 @function colorOpacity($color, $opacity){
   @return rgba($color, $opacity);
 }

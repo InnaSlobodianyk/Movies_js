@@ -83,18 +83,22 @@ module.exports = {
                 use: {
                     loader: 'file-loader',
                     options: {
-                        name: 'images/[name].[ext]'
+                        name: '[name].[ext]',
+                        outputPath: 'images/',
+                        publicPath: '../images/'
                     }
                 }
             },
             {
                 test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/, // test if fonts are exist
+                exclude: /node_modules/, //exclude all folders and files from node_modules
                 use: [
                     {
                         loader: 'file-loader',
                         options: {
-                            name: 'fonts/[name].[ext]',
-                            // outputPath: 'fonts/'
+                            name: '[name]-[hash:6].[ext]',
+                            outputPath: 'fonts/',
+                            publicPath: '../fonts/'
                         }
                     }
                 ]

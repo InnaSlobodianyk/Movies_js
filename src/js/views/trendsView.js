@@ -36,7 +36,7 @@ const renderMovie = movie => {
                                         <span></span>
                                     </div>
                                     
-                                    <a href="#" class="btn btn-primary">Watch now</a>
+                                    <a href="#" class="btn btn-primary">Details</a>
                                 </div>
                                 
                             </div>

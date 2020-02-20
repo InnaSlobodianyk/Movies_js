@@ -1,0 +1,12 @@
+.container,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl {
+    @include media(">=1400px") {
+        max-width: 1350px;
+    }
+    @include media(">=1630px") {
+        max-width: 1600px;
+    }
+}

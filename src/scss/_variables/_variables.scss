@@ -1,0 +1,38 @@
+// Fonts
+$base-font-family: 'Roboto', Arial, Helvetica, sans-serif;
+$base-bold-font-family: 'Roboto', Arial, Helvetica, sans-serif;
+$base-semibold-font-family: 'Roboto', Arial, Helvetica, sans-serif;
+$base-black-font-family: 'Roboto', Arial, Helvetica, sans-serif;
+$base-extrabold-font-family: 'Roboto', Arial, Helvetica, sans-serif;
+
+$base-font-icomoon: 'icomoon';
+
+// Font-size
+$base-font-size: 14px;
+
+$font-size-h1: 66px;
+$font-size-h2: 38px;
+$font-size-h3: 20px;
+$font-size-h4: 18px;
+$font-size-h5: 16px;
+$font-size-h6: 14px;
+
+// Colors
+$black:                         #000;
+$white:                         #fff;
+
+$base-blue:                     #47c3f0;
+$base-dark-grey:                #242b2d;
+$base-light-grey:               #f5f6f6;
+
+// Body
+//
+// Settings for the `<body>` element.
+
+$body-bg:                       $white;
+$body-color:                    $black;
+
+$animation-effect:              ease-out;
+$animation-speed:               0.3s;
+
+$border-radius:                 6px;

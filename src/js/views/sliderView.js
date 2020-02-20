@@ -51,7 +51,7 @@ const renderMovie = movie => {
                                 <div class="section-intro-runtime">
                                     <span></span>
                                 </div>
-                                <a href="#${movie.id}" class="btn btn-primary movie-permalink">Watch now</a>
+                                <a href="#${movie.id}" class="btn btn-primary movie-permalink">Details</a>
                             </div>
                         </div>
                     </li>

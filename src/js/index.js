@@ -1,4 +1,8 @@
+import { elements } from './views/base';
 import Movie from './models/Movie';
+import Trend from "./models/Trends";
+
+import * as trendsView from './views/trendsView';
 
 /**
  * Global state
@@ -10,6 +14,22 @@ import Movie from './models/Movie';
 const state = {};
 
 /**
+ * Trending controller
+ **/
+const controlTrends = async(page) => {
+    if(elements.moviesList) {
+        state.trends = new Trend(page);
+
+        try {
+            await state.trends.getTrends();
+            trendsView.renderResults(state.trends.result);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+};
+
+/**
  * Movie details controller
  **/
 const controlMovie = async (id) => {
@@ -17,4 +37,4 @@ const controlMovie = async (id) => {
     await state.movie.getMovie();
 };
 
-window.addEventListener('load', controlMovie);
+window.addEventListener('load', controlTrends(1));

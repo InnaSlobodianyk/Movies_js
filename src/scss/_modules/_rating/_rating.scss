@@ -1,0 +1,34 @@
+.rating {
+    &-wrapper {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        height: 24px;
+        margin: 0 15px 10px 0;
+    }
+
+    &-base,
+    &-active {
+        display: flex;
+        line-height: 1;
+
+        .fa {
+            margin: 0 2px;
+
+            &:first-child {
+                margin-left: 0;
+            }
+        }
+    }
+
+    &-active {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        flex: none;
+        flex-wrap: nowrap;
+        color: $base-blue;
+        overflow: hidden;
+    }
+}

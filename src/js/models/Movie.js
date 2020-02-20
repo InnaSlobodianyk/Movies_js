@@ -26,4 +26,31 @@ export default class Movie {
             console.log(error);
         }
     }
+
+    calcRuntime() {
+        const time = this.runtime;
+
+        if(time !== null) {
+            const hours = Math.floor(time / 60);
+            let formatTime, mins, seconds = '00';
+
+            if(hours) {
+                mins = time % 60;
+
+                if(mins < 10) {
+                    mins = `0${mins}`;
+                }
+                formatTime = `${hours}:${mins}:${seconds}`;
+                return formatTime;
+            }else {
+                mins = time;
+                if(mins < 10) {
+                    mins = `0${mins}`;
+                }
+                formatTime = `00:${mins}:${seconds}`;
+                return formatTime;
+            }
+        }
+
+    }
 }

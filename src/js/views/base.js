@@ -1,5 +1,6 @@
 export const elements = {
     slider: document.querySelector('.swiper-wrapper'),
+    moviesList: document.querySelector('.movies-list'),
 };
 
 export const calcDate = releaseDate => {

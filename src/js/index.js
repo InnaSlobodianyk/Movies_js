@@ -1,7 +1,9 @@
 import { elements } from './views/base';
 import Movie from './models/Movie';
 import Slider from './models/Slider';
+
 import * as sliderView from './views/sliderView';
+
 import Swiper from '../../node_modules/swiper/js/swiper.min';
 
 /**
@@ -19,22 +21,28 @@ const state = {};
 const controlSlider = async (page) => {
     if(elements.slider) {
         state.slider = new Slider(page);
-        await state.slider.getPopulars();
-        sliderView.renderResults(state.slider.result);
 
-        const swiper = new Swiper('.swiper-container', {
-            loop: true,
-            autoplay: {
-                delay: 5000,
-            },
-            fadeEffect: {
-                crossFade: true
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                type: 'bullets',
-            },
-        });
+        try {
+            await state.slider.getPopulars();
+            sliderView.renderResults(state.slider.result);
+            sliderView.getDetailsMovie(state.slider.result);
+
+            const swiper = new Swiper('.swiper-container', {
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                },
+                fadeEffect: {
+                    crossFade: true
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    type: 'bullets',
+                },
+            });
+        } catch(error) {
+            console.log(error);
+        }
     }
 };
 

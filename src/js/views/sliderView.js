@@ -1,5 +1,6 @@
 import { elements, calcDate, limitMovieTitle, calcRatingWidth } from "./base";
 import { imageUrl } from "../config";
+import Movie from "../models/Movie";
 
 const imageFullUrl = ( imageUrl, imagePath ) => {
     if(imagePath === null) {
@@ -56,6 +57,36 @@ const renderMovie = movie => {
                     </li>
     `;
     elements.slider.insertAdjacentHTML('beforeend', markup);
+};
+
+export const getDetailsMovie = movies => {
+    movies.forEach(async(el) => {
+        const item = new Movie(el.id);
+
+        try {
+            await item.getMovie();
+            const runtime = item.calcRuntime();
+
+            const parentEl = document.getElementById(el.id);
+            const iconClock = `<i class="fa fa-clock-o"></i>`;
+
+            if(parentEl) {
+                item.genres.forEach(el => {
+                    const markup = `<li>${el.name}</li>`;
+                    parentEl.querySelector('.genres').insertAdjacentHTML('beforeend', markup);
+                });
+
+                if(typeof runtime !== "undefined") {
+                    parentEl.querySelector('.section-intro-runtime').insertAdjacentHTML('afterbegin', iconClock);
+                    parentEl.querySelector('.section-intro-runtime span').textContent = runtime;
+                }
+            }
+        } catch(error) {
+            console.log(error);
+        }
+
+    });
+
 };
 
 export const renderResults = movies =>  {

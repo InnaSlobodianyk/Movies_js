@@ -1,3 +1,5 @@
+import Movie from "../models/Movie";
+
 export const elements = {
     slider: document.querySelector('.swiper-wrapper'),
     moviesList: document.querySelector('.movies-list'),
@@ -34,4 +36,11 @@ export const limitMovieTitle = (title, limit = 28) => {
 export const calcRatingWidth = rating => {
     const ratingValue = rating * 100 / 10;
     return `style="width: ${ratingValue}%;"`;
+};
+
+export const getMovieData = async (id) => {
+    const item = new Movie(id);
+    await item.getMovie();
+
+    return item;
 };

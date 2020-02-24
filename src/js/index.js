@@ -23,6 +23,7 @@ const controlTrends = async(page) => {
         try {
             await state.trends.getTrends();
             trendsView.renderResults(state.trends.result);
+            trendsView.getDetailsMovie(state.trends.result);
         } catch (error) {
             console.log(error);
         }

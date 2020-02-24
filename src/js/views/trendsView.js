@@ -1,4 +1,4 @@
-import { elements, calcDate, limitMovieTitle } from './base';
+import { elements, calcDate, limitMovieTitle, getMovieData } from './base';
 import { imageUrl } from "../config";
 
 export const imageFullUrl = (imageUrl, imagePath) => {
@@ -22,7 +22,7 @@ const renderMovie = movie => {
                                 <div class="trendcard-description">
                                     <div class="trendcard-heading">
                                         <div class="trendcard-info">
-                                            <a href="#${movie.id}" class="trendcard-permalink">
+                                            <a href="movie.html?#${movie.id}" class="trendcard-permalink">
                                                 <h3 class="trendcard-title">${movie.title}</h3>
                                             </a>
                                         </div>
@@ -36,7 +36,7 @@ const renderMovie = movie => {
                                         <span></span>
                                     </div>
                                     
-                                    <a href="#" class="btn btn-primary">Details</a>
+                                    <a href="movie.html?#${movie.id}" class="btn btn-primary">Details</a>
                                 </div>
                                 
                             </div>
@@ -63,6 +63,34 @@ const renderMovie = movie => {
                     </div>
     `;
     elements.moviesList.insertAdjacentHTML('beforeend', markup);
+};
+
+export const getDetailsMovie = movies => {
+    movies.forEach(async(el) => {
+
+        try {
+            const item = await getMovieData(el.id);
+            const runtime = item.calcRuntime();
+
+            const parentEl = document.getElementById(`trendcard-${el.id}`);
+            const iconClock = `<i class="fa fa-clock-o"></i>`;
+
+            if(parentEl) {
+                item.genres.forEach(el => {
+                    const markup = `<li>${el.name}</li>`;
+                    parentEl.querySelector('.trendcard .genres').insertAdjacentHTML('beforeend', markup);
+                });
+
+                if(typeof runtime !== "undefined") {
+                    parentEl.querySelector('.runtime').insertAdjacentHTML('afterbegin', iconClock);
+                    parentEl.querySelector('.runtime span').textContent = runtime;
+                }
+            }
+        } catch(error) {
+            console.log(error);
+        }
+    });
+
 };
 
 export const renderResults = movies =>  {

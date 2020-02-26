@@ -2,6 +2,8 @@ export const elements = {
     slider: document.querySelector('.swiper-wrapper'),
     searchForm: document.querySelector('.search'),
     searchInput: document.querySelector('.search-field'),
+    sectionHeading: document.querySelector('.section-heading'),
+    moviesList: document.querySelector('.movies-list'),
 };
 
 export const clearResults = () => {

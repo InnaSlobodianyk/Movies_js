@@ -1,4 +1,5 @@
 import Movie from './models/Movie';
+import Search from './models/Search';
 
 /**
  * Global state

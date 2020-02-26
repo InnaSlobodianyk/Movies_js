@@ -1,5 +1,11 @@
 export const elements = {
     slider: document.querySelector('.swiper-wrapper'),
+    searchForm: document.querySelector('.search'),
+    searchInput: document.querySelector('.search-field'),
+};
+
+export const clearResults = () => {
+    elements.moviesList.innerHTML = '';
 };
 
 export const calcDate = releaseDate => {
@@ -33,4 +39,12 @@ export const limitMovieTitle = (title, limit = 28) => {
 export const calcRatingWidth = rating => {
     const ratingValue = rating * 100 / 10;
     return `style="width: ${ratingValue}%;"`;
+};
+
+export const imageFullUrl = (imageUrl, imagePath) => {
+    if(imagePath === null) {
+        return ` `;
+    }else {
+        return `<img src="${imageUrl}${imagePath}"  class="trendcard-img">`;
+    }
 };

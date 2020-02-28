@@ -1,0 +1,30 @@
+.form-control {
+    &-underline {
+        border: 1px solid;
+        border-color: transparent transparent $white transparent;
+        border-radius: 0;
+        background: transparent;
+        color: $white;
+    }
+
+    &::placeholder {
+        color: $white;
+        opacity: 1;
+    }
+
+    &:focus {
+        border-color: transparent transparent $white transparent;
+        background: transparent;
+        box-shadow: none;
+        color: $white;
+    }
+}
+
+.search {
+    flex-wrap: nowrap;
+    width: 100%;
+
+    @include media(">=tablet") {
+        width: auto;
+    }
+}

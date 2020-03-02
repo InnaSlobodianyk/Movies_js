@@ -10,6 +10,21 @@ const imageFullUrl = ( imageUrl, imagePath ) => {
     }
 };
 
+// Type 'base' or 'active'
+const renderStarIcons = (type) => {
+    let markup = '';
+
+    for(let i = 1; i <= 10; i++) {
+        if(type === 'base') {
+            markup += `<i class="fa fa-star-o"></i>`;
+        }else {
+            markup += `<i class="fa fa-star"></i>`;
+        }
+    }
+
+    return markup;
+};
+
 const renderMovie = movie => {
     const markup = `
                     <li id="${movie.id}" class="swiper-slide" style="${imageFullUrl(imageUrl, movie.backdrop_path)}">
@@ -22,8 +37,8 @@ const renderMovie = movie => {
                                 </div>
                                 <p>${limitMovieTitle(movie.overview, 360)}</p>
                                 <div class="rating-wrapper">
-                                    <div class="rating-base"></div>
-                                    <div class="rating-active" ${calcRatingWidth(movie.vote_average)}></div>
+                                    <div class="rating-base">${renderStarIcons('base')}</div>
+                                    <div class="rating-active" ${calcRatingWidth(movie.vote_average)}>${renderStarIcons('active')}</div>
                                 </div>
                                 <span>${movie.vote_average}</span>
                                 <div class="section-intro-runtime">
@@ -48,15 +63,7 @@ export const getDetailsMovie = movies => {
             const parentEl = document.getElementById(el.id);
             const iconClock = `<i class="fa fa-clock-o"></i>`;
 
-            const starBase = '<i class="fa fa-star-o"></i>';
-            const starActive = '<i class="fa fa-star"></i>';
-
             if(parentEl) {
-                for(let i = 0; i <= 9; i++) {
-                    parentEl.querySelector('.rating-base').insertAdjacentHTML('beforeend', starBase);
-                    parentEl.querySelector('.rating-active').insertAdjacentHTML('beforeend', starActive);
-                }
-
                 item.genres.forEach(el => {
                     const markup = `<li>${el.name}</li>`;
                     parentEl.querySelector('.genres').insertAdjacentHTML('beforeend', markup);

@@ -22,36 +22,14 @@ const renderMovie = movie => {
                                 </div>
                                 <p>${limitMovieTitle(movie.overview, 360)}</p>
                                 <div class="rating-wrapper">
-                                    <div class="rating-base">
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                        <i class="fa fa-star-o"></i>
-                                    </div>
-                                    <div class="rating-active" ${calcRatingWidth(movie.vote_average)}">
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                        <i class="fa fa-star"></i>
-                                    </div>
+                                    <div class="rating-base"></div>
+                                    <div class="rating-active" ${calcRatingWidth(movie.vote_average)}></div>
                                 </div>
                                 <span>${movie.vote_average}</span>
                                 <div class="section-intro-runtime">
                                     <span></span>
                                 </div>
-                                <a href="#${movie.id}" class="btn btn-primary movie-permalink">Details</a>
+                                <a href="movie.html?#${movie.id}" class="btn btn-primary movie-permalink">Details</a>
                             </div>
                         </div>
                     </li>
@@ -70,7 +48,15 @@ export const getDetailsMovie = movies => {
             const parentEl = document.getElementById(el.id);
             const iconClock = `<i class="fa fa-clock-o"></i>`;
 
+            const starBase = '<i class="fa fa-star-o"></i>';
+            const starActive = '<i class="fa fa-star"></i>';
+
             if(parentEl) {
+                for(let i = 0; i <= 9; i++) {
+                    parentEl.querySelector('.rating-base').insertAdjacentHTML('beforeend', starBase);
+                    parentEl.querySelector('.rating-active').insertAdjacentHTML('beforeend', starActive);
+                }
+
                 item.genres.forEach(el => {
                     const markup = `<li>${el.name}</li>`;
                     parentEl.querySelector('.genres').insertAdjacentHTML('beforeend', markup);

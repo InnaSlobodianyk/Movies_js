@@ -36,13 +36,12 @@ const renderMovie = movie => {
                                     <ul class="genres"></ul>
                                 </div>
                                 <p>${limitMovieTitle(movie.overview, 360)}</p>
-                                <div class="rating-wrapper">
-                                    <div class="rating-base">${renderStarIcons('base')}</div>
-                                    <div class="rating-active" ${calcRatingWidth(movie.vote_average)}>${renderStarIcons('active')}</div>
-                                </div>
-                                <span>${movie.vote_average}</span>
-                                <div class="section-intro-runtime">
-                                    <span></span>
+                                <div class="section-intro-rating">
+                                    <div class="rating-wrapper">
+                                        <div class="rating-base">${renderStarIcons('base')}</div>
+                                        <div class="rating-active" ${calcRatingWidth(movie.vote_average)}>${renderStarIcons('active')}</div>
+                                    </div>
+                                    <span>${movie.vote_average}</span>
                                 </div>
                                 <a href="movie.html?#${movie.id}" class="btn btn-primary movie-permalink">Details</a>
                             </div>
@@ -58,21 +57,13 @@ export const getDetailsMovie = movies => {
 
         try {
             await item.getMovie();
-            const runtime = item.calcRuntime();
-
             const parentEl = document.getElementById(el.id);
-            const iconClock = `<i class="fa fa-clock-o"></i>`;
 
             if(parentEl) {
                 item.genres.forEach(el => {
                     const markup = `<li>${el.name}</li>`;
                     parentEl.querySelector('.genres').insertAdjacentHTML('beforeend', markup);
                 });
-
-                if(typeof runtime !== "undefined") {
-                    parentEl.querySelector('.section-intro-runtime').insertAdjacentHTML('afterbegin', iconClock);
-                    parentEl.querySelector('.section-intro-runtime span').textContent = runtime;
-                }
             }
         } catch(error) {
             console.log(error);

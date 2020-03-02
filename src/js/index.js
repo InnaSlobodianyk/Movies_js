@@ -25,7 +25,6 @@ const controlSlider = async (page) => {
         try {
             await state.slider.getPopulars();
             renderResults(state.slider.result);
-            getDetailsMovie(state.slider.result);
 
             const swiper = new Swiper('.swiper-container', {
                 loop: true,

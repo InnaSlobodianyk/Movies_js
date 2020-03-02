@@ -1,5 +1,6 @@
 import { elements, calcDate, limitMovieTitle, calcRatingWidth } from "./base";
 import { imageUrl } from "../config";
+import { renderGenresNames } from "./genreView";
 import Movie from "../models/Movie";
 
 const imageFullUrl = ( imageUrl, imagePath ) => {
@@ -33,7 +34,7 @@ const renderMovie = movie => {
                                 <h2 class="section-intro-title">${movie.title}</h2>
                                 <div class="section-intro-info">
                                     <span class="section-intro-release">${calcDate(movie.release_date)}</span>
-                                    <ul class="genres"></ul>
+                                    <ul class="genres">${renderGenresNames(movie.genre_ids)}</ul>
                                 </div>
                                 <p>${limitMovieTitle(movie.overview, 360)}</p>
                                 <div class="section-intro-rating">
@@ -49,28 +50,6 @@ const renderMovie = movie => {
                     </li>
     `;
     elements.slider.insertAdjacentHTML('beforeend', markup);
-};
-
-export const getDetailsMovie = movies => {
-    movies.forEach(async(el) => {
-        const item = new Movie(el.id);
-
-        try {
-            await item.getMovie();
-            const parentEl = document.getElementById(el.id);
-
-            if(parentEl) {
-                item.genres.forEach(el => {
-                    const markup = `<li>${el.name}</li>`;
-                    parentEl.querySelector('.genres').insertAdjacentHTML('beforeend', markup);
-                });
-            }
-        } catch(error) {
-            console.log(error);
-        }
-
-    });
-
 };
 
 export const renderResults = movies =>  {

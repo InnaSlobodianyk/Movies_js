@@ -2,7 +2,7 @@ import { elements } from './views/base';
 import Movie from './models/Movie';
 import Slider from './models/Slider';
 
-import * as sliderView from './views/sliderView';
+import { getDetailsMovie, renderResults } from './views/sliderView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
 
@@ -24,8 +24,8 @@ const controlSlider = async (page) => {
 
         try {
             await state.slider.getPopulars();
-            sliderView.renderResults(state.slider.result);
-            sliderView.getDetailsMovie(state.slider.result);
+            renderResults(state.slider.result);
+            getDetailsMovie(state.slider.result);
 
             const swiper = new Swiper('.swiper-container', {
                 loop: true,

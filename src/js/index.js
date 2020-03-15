@@ -72,4 +72,14 @@ const controlMovie = async (id) => {
     await state.movie.getMovie();
 };
 
-window.addEventListener('load', controlTrends(1));
+const loadControllers = async () => {
+    if(document.querySelector('.section-movie')) {
+        const id = +window.location.hash.replace('#', '');
+        await controlMovie(id);
+    }else {
+        await controlSlider(1);
+        await controlTrends(1);
+    }
+};
+
+window.addEventListener('load', loadControllers);

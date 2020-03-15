@@ -64,7 +64,7 @@ const renderMovie = movie => {
     elements.moviesList.insertAdjacentHTML('beforeend', markup);
 };
 
-export const renderResults = (movies, totalPages, page) => {
+export const renderResultsSearch = (movies, totalPages, page) => {
     movies.forEach(el => renderMovie(el));
     renderPagination(totalPages, page);
 };

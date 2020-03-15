@@ -1,5 +1,6 @@
-import { elements, calcDate, limitMovieTitle, getMovieData } from './base';
+import { elements, calcDate, limitMovieTitle } from './base';
 import { imageUrl } from "../config";
+import { renderGenresNames } from "./genreView";
 
 export const imageFullUrl = (imageUrl, imagePath) => {
     if(imagePath === null) {
@@ -32,10 +33,6 @@ const renderMovie = movie => {
                                         <p>${limitMovieTitle(movie.overview, 180)}</p>
                                     </div>
                                     
-                                    <div class="runtime">
-                                        <span></span>
-                                    </div>
-                                    
                                     <a href="movie.html?#${movie.id}" class="btn btn-primary">Details</a>
                                 </div>
                                 
@@ -57,7 +54,7 @@ const renderMovie = movie => {
                                     </div>
                                 </div>
                                 
-                                <ul class="genres"></ul>
+                                <ul class="genres">${renderGenresNames(movie.genre_ids)}</ul>
                             </figcaption>
                         </figure>
                     </div>
@@ -65,34 +62,6 @@ const renderMovie = movie => {
     elements.moviesList.insertAdjacentHTML('beforeend', markup);
 };
 
-export const getDetailsMovie = movies => {
-    movies.forEach(async(el) => {
-
-        try {
-            const item = await getMovieData(el.id);
-            const runtime = item.calcRuntime();
-
-            const parentEl = document.getElementById(`trendcard-${el.id}`);
-            const iconClock = `<i class="fa fa-clock-o"></i>`;
-
-            if(parentEl) {
-                item.genres.forEach(el => {
-                    const markup = `<li>${el.name}</li>`;
-                    parentEl.querySelector('.trendcard .genres').insertAdjacentHTML('beforeend', markup);
-                });
-
-                if(typeof runtime !== "undefined") {
-                    parentEl.querySelector('.runtime').insertAdjacentHTML('afterbegin', iconClock);
-                    parentEl.querySelector('.runtime span').textContent = runtime;
-                }
-            }
-        } catch(error) {
-            console.log(error);
-        }
-    });
-
-};
-
-export const renderResults = movies =>  {
+export const renderResultsTrends = movies =>  {
     movies.forEach(el => renderMovie(el));
 };

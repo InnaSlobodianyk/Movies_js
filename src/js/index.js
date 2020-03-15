@@ -3,8 +3,8 @@ import Movie from './models/Movie';
 import Slider from './models/Slider';
 import Trend from "./models/Trends";
 
-import { getDetailsMovie, renderResults } from './views/sliderView';
-import * as trendsView from './views/trendsView';
+import { renderResults } from './views/sliderView';
+import { renderResultsTrends }  from './views/trendsView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
 
@@ -56,8 +56,7 @@ const controlTrends = async(page) => {
 
         try {
             await state.trends.getTrends();
-            trendsView.renderResults(state.trends.result);
-            trendsView.getDetailsMovie(state.trends.result);
+            renderResultsTrends(state.trends.result);
         } catch (error) {
             console.log(error);
         }

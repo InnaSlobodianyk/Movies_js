@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { key } from '../config';
+import { key, apiRequestUrl } from '../config';
 
 export default class Movie {
     constructor(id) {
@@ -8,7 +8,7 @@ export default class Movie {
 
     async getMovie() {
         try {
-            const res = await axios(`https://api.themoviedb.org/3/movie/${this.id}?api_key=${key}`);
+            const res = await axios(`${apiRequestUrl}${this.id}?api_key=${key}`);
             this.title = res.data.title;
             this.overview = res.data.overview;
             this.releaseDate = res.data.release_date;
@@ -41,15 +41,15 @@ export default class Movie {
                     mins = `0${mins}`;
                 }
                 formatTime = `${hours}:${mins}:${seconds}`;
-                return formatTime;
             }else {
                 mins = time;
                 if(mins < 10) {
                     mins = `0${mins}`;
                 }
                 formatTime = `00:${mins}:${seconds}`;
-                return formatTime;
             }
+
+            return formatTime;
         }
 
     }

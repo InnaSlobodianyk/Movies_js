@@ -1,0 +1,68 @@
+.section {
+    padding: 30px 0;
+
+    &-heading {
+        text-transform: capitalize;
+        margin-bottom: 30px;
+    }
+
+    &-intro {
+        height: 568px;
+        overflow: hidden;
+
+        @include media(">=tablet") {
+            height: 600px;
+        }
+
+        &-wrapper {
+            position: relative;
+            top: 0;
+            color: $white;
+            font-size: 15px;
+
+            @include media(">=tablet") {
+                position: absolute;
+                top: auto;
+                bottom: 85px;
+                font-size: 20px;
+            }
+
+            @include media(">=desktop") {
+                @include size(50%, auto);
+            }
+        }
+
+        &-title {
+            color: $white;
+            font-size: 28px;
+            margin-bottom: 20px;
+
+            @include media(">=tablet") {
+                font-size: 45px;
+                margin-bottom: 30px;
+            }
+        }
+
+        &-release {
+            border-right: 2px solid $base-blue;
+            padding: 0 10px 0 0;
+            margin: 0 10px 0 0;
+            display: inline-block;
+        }
+
+        &-info {
+            margin-bottom: 10px;
+            display: flex;
+        }
+
+        &-rating {
+            margin-bottom: 20px;
+        }
+    }
+}
+
+.genres li {
+    display: inline-block;
+    margin-right: 15px;
+    color: $base-blue;
+}

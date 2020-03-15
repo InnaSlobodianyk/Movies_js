@@ -3,6 +3,7 @@ import Movie from "../models/Movie";
 export const elements = {
     slider: document.querySelector('.swiper-wrapper'),
     moviesList: document.querySelector('.movies-list'),
+    pages: document.querySelector('.pagination'),
 };
 
 export const calcDate = releaseDate => {
@@ -43,4 +44,29 @@ export const getMovieData = async (id) => {
     await item.getMovie();
 
     return item;
+};
+
+export const clearResults = () => {
+    elements.moviesList.innerHTML = '';
+    elements.pages.innerHTML = '';
+};
+
+const createButton = (page, type) => `<a href="#" class="btn btn-primary pagination-${type}" data-goto=${type === 'prev' ? page - 1 : page + 1}>Page ${type === 'prev' ? page - 1 : page + 1}</a>`;
+
+export const renderPagination = (totalPages, page) => {
+    let button;
+    if(page === 1 && totalPages > 1) {
+        button = createButton(page, 'next');
+    }else if(page < totalPages) {
+        button = `
+                  ${createButton(page, 'prev')}
+                  ${createButton(page, 'next')}
+        `;
+    }else if(page === totalPages && totalPages > 1) {
+        button = createButton(page, 'prev');
+    }
+
+    if(typeof button !== "undefined" ) {
+        elements.pages.insertAdjacentHTML('beforeend', button);
+    }
 };

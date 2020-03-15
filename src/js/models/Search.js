@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { key } from '../config';
+import { key, apiRequestSearchUrl } from '../config';
 
 export default class Search {
     constructor(query, page) {
@@ -9,7 +9,7 @@ export default class Search {
 
     async getResults() {
         try {
-            const res = await axios(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${this.query}&page=${this.page}`); //themoviedb API
+            const res = await axios(`${apiRequestSearchUrl} ?api_key=${key}&query=${this.query}&page=${this.page}`); //themoviedb API
             this.result = res.data.results;
             this.totalPages = res.data.total_pages;
         } catch(error) {

@@ -4,10 +4,7 @@ export const elements = {
     searchInput: document.querySelector('.search-field'),
     sectionHeading: document.querySelector('.section-heading'),
     moviesList: document.querySelector('.movies-list'),
-};
-
-export const clearResults = () => {
-    elements.moviesList.innerHTML = '';
+    pages: document.querySelector('.pagination'),
 };
 
 export const calcDate = releaseDate => {
@@ -41,6 +38,38 @@ export const limitMovieTitle = (title, limit = 28) => {
 export const calcRatingWidth = rating => {
     const ratingValue = rating * 100 / 10;
     return `style="width: ${ratingValue}%;"`;
+};
+
+export const getMovieData = async (id) => {
+    const item = new Movie(id);
+    await item.getMovie();
+
+    return item;
+};
+
+export const clearResults = () => {
+    elements.moviesList.innerHTML = '';
+    elements.pages.innerHTML = '';
+};
+
+const createButton = (page, type) => `<a href="#" class="btn btn-primary pagination-${type}" data-goto=${type === 'prev' ? page - 1 : page + 1}>Page ${type === 'prev' ? page - 1 : page + 1}</a>`;
+
+export const renderPagination = (totalPages, page) => {
+    let button;
+    if(page === 1 && totalPages > 1) {
+        button = createButton(page, 'next');
+    }else if(page < totalPages) {
+        button = `
+                  ${createButton(page, 'prev')}
+                  ${createButton(page, 'next')}
+        `;
+    }else if(page === totalPages && totalPages > 1) {
+        button = createButton(page, 'prev');
+    }
+
+    if(typeof button !== "undefined" ) {
+        elements.pages.insertAdjacentHTML('beforeend', button);
+    }
 };
 
 export const imageFullUrl = (imageUrl, imagePath) => {

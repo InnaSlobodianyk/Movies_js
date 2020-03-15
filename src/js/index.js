@@ -85,6 +85,20 @@ const controlMovie = async (id) => {
 
 window.addEventListener('load', controlSlider(1));
 
+if(elements.pages) {
+    elements.pages.addEventListener('click', e => {
+        e.preventDefault();
+        const button = e.target.closest('.btn');
+        if(button) {
+            const goToPage = +button.dataset.goto;
+            clearResults();
+            if(goToPage && elements.moviesList.parentElement.classList.contains('search-results')) {
+                controlSearch(goToPage);
+            }
+        }
+    });
+}
+
 elements.searchForm.addEventListener('submit', e => {
     e.preventDefault();
     elements.moviesList.parentElement.classList.add('search-results');

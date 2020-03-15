@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { key } from '../config';
+import { key, apiRequestTrendsUrl } from '../config';
 
 export default class Trend {
     constructor(page) {
@@ -8,7 +8,7 @@ export default class Trend {
 
     async getTrends() {
         try {
-            const res = await axios(`https://api.themoviedb.org/3/trending/movie/day?api_key=${key}&page=${this.page}`);
+            const res = await axios(`${apiRequestTrendsUrl}?api_key=${key}&page=${this.page}`);
             this.result = res.data.results;
             this.totalResults = res.data.total_results;
             this.totalPages = res.data.total_pages;

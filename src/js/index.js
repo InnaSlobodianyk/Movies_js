@@ -4,7 +4,7 @@ import Slider from './models/Slider';
 import Search from './models/Search';
 
 import { getDetailsMovie, renderResults } from './views/sliderView';
-import * as searchView from './views/searchView';
+import { getInput, clearInput, renderResultsSearch } from './views/searchView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
 
@@ -48,15 +48,6 @@ const controlSlider = async (page) => {
 };
 
 /**
- * Movie details controller
- **/
-const controlMovie = async (id) => {
-    state.movie = new Movie(640);
-    await state.movie.getMovie();
-};
-
-window.addEventListener('load', controlSlider(1));
-/**
  * Search controller
  **/
 const controlSearch = async (page) => {
@@ -65,21 +56,19 @@ const controlSearch = async (page) => {
     if(elements.searchInput.value === '') {
         query = state.search.query;
     }else {
-        query = searchView.getInput();
+        query = getInput();
     }
 
     if(query) {
         state.search = new Search(query, page);
-        searchView.clearInput();
+        clearInput();
 
         clearResults();
         elements.sectionHeading.innerHTML = `Search results "${query}"`;
 
         try {
             await state.search.getResults();
-
-            searchView.renderResults(state.search.result);
-            searchView.getDetailsMovie(state.search.result);
+            renderResultsSearch(state.search.result, state.search.totalPages, page);
         } catch(error) {
             console.log(error);
         }
@@ -94,7 +83,7 @@ const controlMovie = async (id) => {
     await state.movie.getMovie();
 };
 
-window.addEventListener('load', controlMovie);
+window.addEventListener('load', controlSlider(1));
 
 elements.searchForm.addEventListener('submit', e => {
     e.preventDefault();

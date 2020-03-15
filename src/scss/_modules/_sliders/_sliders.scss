@@ -1,0 +1,51 @@
+.section-intro {
+    .swiper {
+        &-container {
+            height: 100%;
+            max-height: 600px;
+        }
+
+        &-slide {
+            background-repeat: no-repeat;
+            background-position: center top;
+            background-size: cover;
+            @include size(100%, 600px);
+            position: relative;
+            padding-top: 106px;
+
+            @include media(">=widescreen") {
+                padding-top: 0;
+                background-position: center -50px;
+            }
+
+            &:before {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                background-color: black(0.3);
+            }
+        }
+
+        &-pagination-bullet {
+            background: $white;
+            opacity: 0.5;
+
+            &-active {
+                background: $base-blue;
+                opacity: 1;
+            }
+        }
+    }
+}
+
+.swiper-button-prev,
+.swiper-container-rtl .swiper-button-next,
+.swiper-button-next,
+.swiper-container-rtl .swiper-button-prev {
+    &:after {
+        color: white(0.5);
+    }
+}

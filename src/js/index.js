@@ -1,8 +1,12 @@
 import { elements } from './views/base';
 import Movie from './models/Movie';
+import Slider from './models/Slider';
 import Trend from "./models/Trends";
 
+import { getDetailsMovie, renderResults } from './views/sliderView';
 import * as trendsView from './views/trendsView';
+
+import Swiper from '../../node_modules/swiper/js/swiper.min';
 
 /**
  * Global state
@@ -12,6 +16,36 @@ import * as trendsView from './views/trendsView';
  * - Favorite movies
  */
 const state = {};
+
+/**
+ * Slider controller
+ **/
+const controlSlider = async (page) => {
+    if(elements.slider) {
+        state.slider = new Slider(page);
+
+        try {
+            await state.slider.getPopulars();
+            renderResults(state.slider.result);
+
+            const swiper = new Swiper('.swiper-container', {
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                },
+                fadeEffect: {
+                    crossFade: true
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    type: 'bullets',
+                },
+            });
+        } catch(error) {
+            console.log(error);
+        }
+    }
+};
 
 /**
  * Trending controller

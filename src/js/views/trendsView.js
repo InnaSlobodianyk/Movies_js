@@ -1,4 +1,4 @@
-import { elements, calcDate, limitMovieTitle } from './base';
+import { elements, calcDate, limitMovieTitle, renderPagination } from './base';
 import { imageUrl } from "../config";
 import { renderGenresNames } from "./genreView";
 
@@ -62,6 +62,7 @@ const renderMovie = movie => {
     elements.moviesList.insertAdjacentHTML('beforeend', markup);
 };
 
-export const renderResultsTrends = movies =>  {
+export const renderResultsTrends = (movies, totalPages, page) =>  {
     movies.forEach(el => renderMovie(el));
+    renderPagination(totalPages, page);
 };

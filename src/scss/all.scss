@@ -6,6 +6,9 @@
 //Importing Font Awesome scss
 @import "../../node_modules/font-awesome/scss/font-awesome";
 
+// Importing Swiper slider
+@import "../../node_modules/swiper/css/swiper.min.css";
+
 $breakpoints: (
         'xs-phone': 320px,
         'phone': 480px,
@@ -30,16 +33,21 @@ $media-expressions: (
 // Importing Variables
 @import "_variables/variables";
 
+// Importing Normalize styles
+@import "_base/normalize";
+
 // Importing Base
 @import '_base/functions';
 @import '_base/mixins';
 @import '_base/include-media';
-
-// Importing Normalize styles
-@import "_base/normalize";
-
 @import "_base/base";
 @import "_base/classes";
 
+// Importing Elements
+@import "_elements/buttons";
+
 // Importing Modules
 @import "_modules/_header/header";
+@import "_modules/_sections/sections";
+@import "_modules/_sliders/sliders";
+@import "_modules/_rating/rating";

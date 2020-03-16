@@ -1,4 +1,10 @@
+import { elements } from './views/base';
 import Movie from './models/Movie';
+import Slider from './models/Slider';
+
+import { getDetailsMovie, renderResults } from './views/sliderView';
+
+import Swiper from '../../node_modules/swiper/js/swiper.min';
 
 /**
  * Global state
@@ -10,6 +16,36 @@ import Movie from './models/Movie';
 const state = {};
 
 /**
+ * Slider controller
+ **/
+const controlSlider = async (page) => {
+    if(elements.slider) {
+        state.slider = new Slider(page);
+
+        try {
+            await state.slider.getPopulars();
+            renderResults(state.slider.result);
+
+            const swiper = new Swiper('.swiper-container', {
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                },
+                fadeEffect: {
+                    crossFade: true
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    type: 'bullets',
+                },
+            });
+        } catch(error) {
+            console.log(error);
+        }
+    }
+};
+
+/**
  * Movie details controller
  **/
 const controlMovie = async (id) => {
@@ -17,4 +53,4 @@ const controlMovie = async (id) => {
     await state.movie.getMovie();
 };
 
-window.addEventListener('load', controlMovie);
+window.addEventListener('load', controlSlider(1));

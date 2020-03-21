@@ -52,18 +52,19 @@ export const clearResults = () => {
     elements.pages.innerHTML = '';
 };
 
-const createButton = (page, type) => `<a href="#" class="btn btn-primary pagination-${type}" data-goto=${type === 'prev' ? page - 1 : page + 1}>Page ${type === 'prev' ? page - 1 : page + 1}</a>`;
+const firstPage = 1;
+const createButton = (page, type) => `<a href="#" class="btn btn-primary pagination-${type}" data-goto=${type === 'prev' ? page - firstPage : page + firstPage}>Page ${type === 'prev' ? page - firstPage : page + firstPage}</a>`;
 
 export const renderPagination = (totalPages, page) => {
     let button;
-    if(page === 1 && totalPages > 1) {
+    if(page === firstPage && totalPages > firstPage) {
         button = createButton(page, 'next');
     }else if(page < totalPages) {
         button = `
                   ${createButton(page, 'prev')}
                   ${createButton(page, 'next')}
         `;
-    }else if(page === totalPages && totalPages > 1) {
+    }else if(page === totalPages && totalPages > firstPage) {
         button = createButton(page, 'prev');
     }
 

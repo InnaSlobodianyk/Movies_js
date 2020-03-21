@@ -20,6 +20,10 @@ module.exports = {
             filename: 'index.html',
             template: './src/index.html'
         }),
+        new HtmlWebpackPlugin({
+            filename: 'movie.html',
+            template: './src/movie.html'
+        }),
         new MiniCssExtractPlugin({
             filename: "css/styles.bundle.css",
             chunkFilename: "[id].css",

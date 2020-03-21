@@ -2,7 +2,7 @@ import { elements, calcDate, limitMovieTitle, renderPagination } from './base';
 import { imageUrl } from "../config";
 import { renderGenresNames } from "./genreView";
 
-export const imageFullUrl = (imageUrl, imagePath) => {
+export const renderImage = (imageUrl, imagePath) => {
     if(imagePath === null) {
         return ` `;
     }else {
@@ -15,7 +15,7 @@ const renderMovie = movie => {
                     <div class="col-12 col-md-4 col-lg-3">
                         <figure id="trendcard-${movie.id}" class="trendcard">
                             <div class="trendcard-thumb">
-                                ${imageFullUrl(imageUrl, movie.poster_path)}
+                                ${renderImage(imageUrl, movie.poster_path)}
                                 <div class="trendcard-rating">
                                     <span>${movie.vote_average}</span>
                                 </div>

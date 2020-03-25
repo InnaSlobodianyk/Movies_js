@@ -4,4 +4,4 @@ export const imageUrl = 'http://image.tmdb.org/t/p/original';
 export const apiRequestUrl = `${apiUrl}movie/`;
 export const apiRequestGenresUrl = `${apiUrl}genre/movie/list`;
 export const apiRequestTrendsUrl = `${apiUrl}trending/movie/day`;
-export const apiRequestSearchUrl = 'https://api.themoviedb.org/3/search/movie';
+export const apiRequestSearchUrl = `${apiUrl}search/movie`;

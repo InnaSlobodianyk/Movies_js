@@ -10,61 +10,29 @@ export const clearInput = () => {
 };
 
 const renderMovie = movie => {
-    const markup = `
-                    <div class="col-12 col-md-4 col-lg-3">
-                    
-                        <figure id="trendcard-${movie.id}" class="trendcard">
-                            <div class="trendcard-thumb">
-                                ${renderImage(imageUrl, movie.poster_path)}
-                                <div class="trendcard-rating">
-                                    <span>${movie.vote_average}</span>
-                                </div>
-                                
-                                <div class="trendcard-description">
-                                    <div class="trendcard-heading">
-                                        <div class="trendcard-info">
-                                            <a href="movie.html?#${movie.id}" class="trendcard-permalink">
-                                                <h3 class="trendcard-title">${movie.title}</h3>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="trendcard-description-content">
-                                        <p>${limitMovieTitle(movie.overview, 180)}</p>
-                                    </div>
-                                    
-                                    <a href="movie.html?#${movie.id}" class="btn btn-primary">Details</a>
-                                </div>
-                                
-                            </div>
-                            
-                            <figcaption class="trendcard-heading">
-                                <div class="trendcard-info-wrapper">
-                                    <div class="trendcard-info">
-                                        <a href="movie.html?#${movie.id}" class="trendcard-permalink">
-                                            <h3 class="trendcard-title">${limitMovieTitle(movie.title)}</h3>
-                                        </a>
-                                        
-                                        <span class="trendcard-release">${calcDate(movie.release_date)}</span>
-                                    </div>
-                                    
-                                    <div class="trendcard-info-details">
-                                        <a href="#" class="trendcard-icon favorites-icon" data-hash="${movie.id}">
-                                            <i class="fa fa-bookmark-o"></i>
-                                        </a>
-                                    </div>
-                                    
-                                </div>
-                                
-                                <ul class="genres">${renderGenresNames(movie.genre_ids)}</ul>
-                            </figcaption>
-                        </figure>
-                    </div>
-    `;
-    elements.moviesList.insertAdjacentHTML('beforeend', markup);
+    const movieCardTmpl = document.getElementById('movie-card-template').content.cloneNode(true);
+    const image = renderImage(imageUrl, movie.poster_path);
+    const links = movieCardTmpl.querySelectorAll('.trendcard-permalink');
+
+    for (const link of links) {
+        link.href = `movie.html?#${movie.id}`;
+    }
+
+    movieCardTmpl.querySelector('.trendcard').id = `trendcard-${movie.id}`;
+    movieCardTmpl.querySelector('.trendcard-thumb').insertAdjacentHTML('afterbegin', image);
+    movieCardTmpl.querySelector('.trendcard-rating').innerHTML = `<span>${movie.vote_average}</span>`;
+    movieCardTmpl.querySelector('.trendcard-title').innerHTML = `${movie.title}`;
+    movieCardTmpl.querySelector('.trendcard-description-content p').innerHTML = `${limitMovieTitle(movie.overview, 180)}`;
+    movieCardTmpl.querySelector('.trendcard-btn').href = `movie.html?#${movie.id}`;
+    movieCardTmpl.querySelector('.trendcard-title-cropped').innerHTML = `${limitMovieTitle(movie.title)}`;
+    movieCardTmpl.querySelector('.trendcard-release').innerHTML = `${calcDate(movie.release_date)}`;
+    movieCardTmpl.querySelector('.trendcard-icon').dataset.hash = `${movie.id}`;
+    movieCardTmpl.querySelector('.genres').innerHTML = `${renderGenresNames(movie.genre_ids)}`;
+
+    elements.moviesList.appendChild(movieCardTmpl);
 };
 
-export const renderResultsSearch = (movies, totalPages, page) => {
+export const renderResultsSearch = (movies, totalPages, page) =>  {
     movies.forEach(el => renderMovie(el));
     renderPagination(totalPages, page);
 };

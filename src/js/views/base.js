@@ -73,10 +73,10 @@ export const renderPagination = (totalPages, page) => {
     }
 };
 
-export const imageFullUrl = (imageUrl, imagePath) => {
+export const renderImage = (imageUrl, imagePath) => {
     if(imagePath === null) {
         return ` `;
     }else {
-        return `<img src="${imageUrl}${imagePath}"  class="trendcard-img">`;
+        return `<img src="${imageUrl}${imagePath}" alt="movie image" class="trendcard-img">`;
     }
 };

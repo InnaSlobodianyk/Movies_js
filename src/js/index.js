@@ -3,7 +3,7 @@ import Movie from './models/Movie';
 import Slider from './models/Slider';
 import Search from './models/Search';
 
-import { getDetailsMovie, renderResults } from './views/sliderView';
+import { renderResults } from './views/sliderView';
 import { getInput, clearInput, renderResultsSearch } from './views/searchView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
@@ -83,8 +83,6 @@ const controlMovie = async (id) => {
     await state.movie.getMovie();
 };
 
-window.addEventListener('load', controlSlider(1));
-
 if(elements.pages) {
     elements.pages.addEventListener('click', e => {
         e.preventDefault();
@@ -104,3 +102,14 @@ elements.searchForm.addEventListener('submit', e => {
     elements.moviesList.parentElement.classList.add('search-results');
     controlSearch(1);
 });
+
+const loadControllers = async () => {
+    if(document.querySelector('.section-movie')) {
+        const id = +window.location.hash.replace('#', '');
+        await controlMovie(id);
+    }else {
+        await controlSlider(1);
+    }
+};
+
+window.addEventListener('load', loadControllers);

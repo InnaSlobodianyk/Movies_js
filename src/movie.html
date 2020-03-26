@@ -5,38 +5,39 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700,900&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
-    <link rel="stylesheet" href="dist/css/all.css">
     <title>Movies</title>
 </head>
 
 <body class="site">
     <header class="header d-flex align-items-center">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 col-md-5 col-lg-3">
-                <a href="index.html" class="header-logo d-block">
-                    <img src="images/movierise-logo.png" alt="logo-movierise">
-                </a>
-            </div>
-            <div class="col-12 col-md-7 col-lg-9 d-flex align-items-center justify-content-md-end">
-                <form class="search form-inline justify-content-end">
-                    <input class="search-field form-control form-control-sm form-control-underline" type="text"
-                           placeholder="Search"
-                           aria-label="Search">
-                    <button type="submit" class="btn btn-small">
-                        <i class="fa fa-search text-white"></i>
-                    </button>
-                </form>
-                <nav class="menu" role="navigation">
-                    <a href="#" class="menu-link">
-                        <i class="fa fa-bookmark"></i>
-                        <span class="menu-link-name">Favorites</span>
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-5 col-lg-3">
+                    <a href="index.html" class="header-logo d-block">
+                        <img src="images/movierise-logo.png" alt="logo-movierise">
                     </a>
-                </nav>
+                </div>
+
+                <div class="col-12 col-md-7 col-lg-9 d-flex align-items-center justify-content-md-end">
+                    <form class="search form-inline justify-content-end">
+                        <input class="search-field form-control form-control-sm form-control-underline" type="text"
+                               placeholder="Search"
+                               aria-label="Search">
+                        <button type="submit" class="btn btn-small">
+                            <i class="fa fa-search text-white"></i>
+                        </button>
+                    </form>
+
+                    <nav class="menu" role="navigation">
+                        <a href="#" class="menu-link">
+                            <i class="fa fa-bookmark"></i>
+                            <span class="menu-link-name">Favorites</span>
+                        </a>
+                    </nav>
+                </div>
             </div>
         </div>
-    </div>
-</header>
+    </header>
 
     <main class="content">
         <section class="section-intro section-movie"></section>
@@ -56,5 +57,63 @@
     </main>
 
     <footer class="footer"></footer>
+
+    <template id="movie-review-template">
+        <div class="movie-review-heading">
+            <h3 class="movie-review-title"></h3>
+            <a href="#" class="favorites-icon">
+                <i class="fa fa-bookmark-o"></i>
+                <i class="fa fa-bookmark"></i>
+            </a>
+        </div>
+
+        <div class="section-intro-rating">
+            <div class="rating-wrapper">
+                <div class="rating-base"></div>
+                <div class="rating-active"></div>
+            </div>
+
+            <span class="rate"></span>
+        </div>
+
+        <div class="movie-review-info">
+            <span class="movie-review-release"></span>
+            <ul class="movie-review-genres"></ul>
+        </div>
+        <table class="table table-striped">
+            <tbody>
+            <tr>
+                <th>Country</th>
+                <td class="movie-review-country-desc"></td>
+            </tr>
+            <tr>
+                <th>Slogan</th>
+                <td class="movie-review-slogan-desc"></td>
+            </tr>
+            <tr>
+                <th>Runtime</th>
+                <td>
+                    <div class="runtime"></div>
+                </td>
+            </tr>
+            <tr>
+                <th>Budget</th>
+                <td class="movie-review-budget-desc"></td>
+            </tr>
+            <tr>
+                <th>Homepage</th>
+                <td class="movie-review-homepage-desc"></td>
+            </tr>
+            <tr>
+                <th>Production companies</th>
+                <td class="movie-review-company-desc"></td>
+            </tr>
+            <tr>
+                <th>Overview</th>
+                <td class="movie-review-overview-desc"></td>
+            </tr>
+            </tbody>
+        </table>
+    </template>
 </body>
 </html>

@@ -2,7 +2,8 @@ import { elements } from './views/base';
 import Movie from './models/Movie';
 import Slider from './models/Slider';
 
-import { getDetailsMovie, renderResults } from './views/sliderView';
+import { renderResults } from './views/sliderView';
+import { renderBackground, renderResultsMovie } from './views/movieView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
 
@@ -49,8 +50,20 @@ const controlSlider = async (page) => {
  * Movie details controller
  **/
 const controlMovie = async (id) => {
-    state.movie = new Movie(640);
+    state.movie = new Movie(id);
     await state.movie.getMovie();
+    state.movie.getGenres();
+    renderBackground(state.movie.backdropPath);
+    renderResultsMovie(state.movie);
 };
 
-window.addEventListener('load', controlSlider(1));
+const funcLoad = async () => {
+    if(document.querySelector('.section-movie')) {
+        const id = +window.location.hash.replace('#', '');
+        await controlMovie(id);
+    }else {
+        controlSlider(1)
+    }
+};
+
+window.addEventListener('load', funcLoad);

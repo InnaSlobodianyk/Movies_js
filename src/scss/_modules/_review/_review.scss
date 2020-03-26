@@ -1,0 +1,54 @@
+.movie-review {
+    &-img {
+        box-shadow: 6px 5px 10px -2px black(0.4);
+        border-radius: $border-radius;
+    }
+
+    &-content {
+        background: $white;
+        padding: 30px;
+        margin: 0 -15px;
+        height: 100%;
+        box-shadow: 6px 5px 10px -2px black(0.4);
+        border-radius: $border-radius;
+        font-size: 16px;
+
+        .rating-wrapper {
+            font-size: 18px;
+        }
+    }
+
+    &-heading {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    &-info {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    &-release {
+        border-right: 2px solid $base-blue;
+        padding-right: 15px;
+        margin-right: 15px;
+    }
+
+    &-genres-item {
+        display: inline-block;
+        color: $base-blue;
+        font-weight: 500;
+        margin-right: 5px;
+    }
+
+    &-title {
+        font-size: 22px;
+        font-weight: 700;
+    }
+}
+
+.table td {
+    word-break: break-word;
+}

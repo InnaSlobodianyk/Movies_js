@@ -53,4 +53,13 @@ export default class Movie {
         }
 
     }
+
+    getGenres() {
+        const genresArr = this.genres;
+        let genresNamesArr = [];
+        genresArr.forEach(el => {
+            genresNamesArr.push(el.name);
+        });
+        this.genresList = genresNamesArr;
+    }
 }

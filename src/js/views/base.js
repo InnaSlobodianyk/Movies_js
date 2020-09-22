@@ -1,5 +1,9 @@
+import Movie from "../models/Movie";
+
 export const elements = {
     slider: document.querySelector('.swiper-wrapper'),
+    moviesList: document.querySelector('.movies-list'),
+    pages: document.querySelector('.pagination'),
     sectionMovie: document.querySelector('.section-movie'),
     poster: document.querySelector('.movie-review-poster'),
     content: document.querySelector('.movie-review-content'),
@@ -36,4 +40,37 @@ export const limitMovieTitle = (title, limit = 28) => {
 export const calcRatingWidth = rating => {
     const ratingValue = rating * 100 / 10;
     return `${ratingValue}%`;
+};
+
+export const getMovieData = async (id) => {
+    const item = new Movie(id);
+    await item.getMovie();
+
+    return item;
+};
+
+export const clearResults = () => {
+    elements.moviesList.innerHTML = '';
+    elements.pages.innerHTML = '';
+};
+
+const firstPage = 1;
+const createButton = (page, type) => `<a href="#" class="btn btn-primary pagination-${type}" data-goto=${type === 'prev' ? page - firstPage : page + firstPage}>Page ${type === 'prev' ? page - firstPage : page + firstPage}</a>`;
+
+export const renderPagination = (totalPages, page) => {
+    let button;
+    if(page === firstPage && totalPages > firstPage) {
+        button = createButton(page, 'next');
+    }else if(page < totalPages) {
+        button = `
+                  ${createButton(page, 'prev')}
+                  ${createButton(page, 'next')}
+        `;
+    }else if(page === totalPages && totalPages > firstPage) {
+        button = createButton(page, 'prev');
+    }
+
+    if(typeof button !== "undefined" ) {
+        elements.pages.insertAdjacentHTML('beforeend', button);
+    }
 };

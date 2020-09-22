@@ -1,8 +1,10 @@
-import { elements } from './views/base';
+import { elements, clearResults } from './views/base';
 import Movie from './models/Movie';
 import Slider from './models/Slider';
+import Trend from "./models/Trends";
 
 import { renderResults } from './views/sliderView';
+import { renderResultsTrends }  from './views/trendsView';
 import { renderBackground, renderResultsMovie } from './views/movieView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
@@ -47,6 +49,34 @@ const controlSlider = async (page) => {
 };
 
 /**
+ * Trending controller
+ **/
+const controlTrends = async(page) => {
+    if(elements.moviesList) {
+        state.trends = new Trend(page);
+
+        try {
+            await state.trends.getTrends();
+            renderResultsTrends(state.trends.result, state.trends.totalPages, page);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+};
+
+if(elements.pages) {
+    elements.pages.addEventListener('click', e => {
+        e.preventDefault();
+        const button = e.target.closest('.btn');
+        if(button) {
+            const goToPage = +button.dataset.goto;
+            clearResults();
+            controlTrends(goToPage);
+        }
+    });
+}
+
+/**
  * Movie details controller
  **/
 const controlMovie = async (id) => {
@@ -57,13 +87,14 @@ const controlMovie = async (id) => {
     renderResultsMovie(state.movie);
 };
 
-const funcLoad = async () => {
+const loadControllers = async () => {
     if(document.querySelector('.section-movie')) {
         const id = +window.location.hash.replace('#', '');
         await controlMovie(id);
     }else {
-        controlSlider(1)
+        await controlSlider(1);
+        await controlTrends(1);
     }
 };
 
-window.addEventListener('load', funcLoad);
+window.addEventListener('load', loadControllers);

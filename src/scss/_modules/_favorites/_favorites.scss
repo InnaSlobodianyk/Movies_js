@@ -1,0 +1,15 @@
+.favorites-icon {
+    cursor: pointer;
+
+    .fa {
+        font-size: 28px;
+        align-self: flex-end;
+        color: $base-blue;
+    }
+
+    .fa-bookmark-o {
+        &:hover {
+            color: $base-blue;
+        }
+    }
+}

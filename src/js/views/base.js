@@ -1,10 +1,12 @@
+import Movie from "../models/Movie";
+
 export const elements = {
     slider: document.querySelector('.swiper-wrapper'),
+    moviesList: document.querySelector('.movies-list'),
+    pages: document.querySelector('.pagination'),
     searchForm: document.querySelector('.search'),
     searchInput: document.querySelector('.search-field'),
     sectionHeading: document.querySelector('.section-heading'),
-    moviesList: document.querySelector('.movies-list'),
-    pages: document.querySelector('.pagination'),
 };
 
 export const calcDate = releaseDate => {

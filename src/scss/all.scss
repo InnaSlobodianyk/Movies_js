@@ -45,6 +45,7 @@ $media-expressions: (
 
 // Importing Elements
 @import "_elements/buttons";
+@import "_elements/pagination";
 @import "_elements/forms";
 
 // Importing Modules
@@ -52,3 +53,5 @@ $media-expressions: (
 @import "_modules/_sections/sections";
 @import "_modules/_sliders/sliders";
 @import "_modules/_rating/rating";
+@import "_modules/_trends/trends";
+@import "_modules/_favorites/favorites";

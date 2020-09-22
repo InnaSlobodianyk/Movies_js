@@ -40,7 +40,7 @@ const renderMovie = movie => {
                                 <div class="section-intro-rating">
                                     <div class="rating-wrapper">
                                         <div class="rating-base">${renderStarIcons('base')}</div>
-                                        <div class="rating-active" ${calcRatingWidth(movie.vote_average)}>${renderStarIcons('active')}</div>
+                                        <div class="rating-active" style="width: ${calcRatingWidth(movie.vote_average)};">${renderStarIcons('active')}</div>
                                     </div>
                                     <span>${movie.vote_average}</span>
                                 </div>

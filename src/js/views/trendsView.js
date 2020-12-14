@@ -16,7 +16,7 @@ const renderMovie = movie => {
     const links = movieCardTmpl.querySelectorAll('.trendcard-permalink');
 
     for (const link of links) {
-        link.href = `movie.html?#${movie.id}`;
+        link.href = `/movie/#${movie.id}`;
     }
 
     movieCardTmpl.querySelector('.trendcard').id = `trendcard-${movie.id}`;
@@ -24,7 +24,7 @@ const renderMovie = movie => {
     movieCardTmpl.querySelector('.trendcard-rating').innerHTML = `<span>${movie.vote_average}</span>`;
     movieCardTmpl.querySelector('.trendcard-title').innerHTML = `${movie.title}`;
     movieCardTmpl.querySelector('.trendcard-description-content p').innerHTML = `${limitMovieTitle(movie.overview, 180)}`;
-    movieCardTmpl.querySelector('.trendcard-btn').href = `movie.html?#${movie.id}`;
+    movieCardTmpl.querySelector('.trendcard-btn').href = `/movie/#${movie.id}`;
     movieCardTmpl.querySelector('.trendcard-title-cropped').innerHTML = `${limitMovieTitle(movie.title)}`;
     movieCardTmpl.querySelector('.trendcard-release').innerHTML = `${calcDate(movie.release_date)}`;
     movieCardTmpl.querySelector('.trendcard-icon').dataset.hash = `${movie.id}`;

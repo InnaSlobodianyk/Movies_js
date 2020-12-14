@@ -1,4 +1,4 @@
-import { elements, clearResults } from './views/base';
+import { elements, clearResults, clearResultsMovie } from './views/base';
 import Movie from './models/Movie';
 import Slider from './models/Slider';
 import Trend from "./models/Trends";
@@ -83,15 +83,43 @@ const controlMovie = async (id) => {
     state.movie = new Movie(id);
     await state.movie.getMovie();
     state.movie.getGenres();
+    await state.movie.getCredits();
+    await state.movie.getSimilarMovies();
+    await state.movie.getRecommendMovies();
     renderBackground(state.movie.backdropPath);
     renderResultsMovie(state.movie);
+
+    if(document.querySelector('.swiper-wrapper')) {
+
+        try {
+            const swiper = new Swiper('.swiper-container', {
+                loop: true,
+                fadeEffect: {
+                    crossFade: true
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+            });
+        } catch(error) {
+            console.log(error);
+        }
+    }
+
 };
 
 const loadControllers = async () => {
-    if(document.querySelector('.section-movie')) {
+    if(elements.sectionMovie) {
         const id = +window.location.hash.replace('#', '');
         await controlMovie(id);
-    }else {
+
+        window.onhashchange = async () => {
+            const idNew = window.location.hash.replace('#', '');
+            clearResultsMovie();
+            await controlMovie(idNew);
+        };
+    } else {
         await controlSlider(1);
         await controlTrends(1);
     }

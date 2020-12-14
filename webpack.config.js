@@ -21,8 +21,8 @@ module.exports = {
             template: './src/index.html'
         }),
         new HtmlWebpackPlugin({
-            filename: 'movie.html',
-            template: './src/movie.html'
+            filename: 'movie/index.html',
+            template: './src/movie/index.html'
         }),
         new MiniCssExtractPlugin({
             filename: "css/styles.bundle.css",

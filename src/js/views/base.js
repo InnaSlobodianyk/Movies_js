@@ -5,8 +5,12 @@ export const elements = {
     moviesList: document.querySelector('.movies-list'),
     pages: document.querySelector('.pagination'),
     sectionMovie: document.querySelector('.section-movie'),
-    poster: document.querySelector('.movie-review-poster'),
-    content: document.querySelector('.movie-review-content'),
+    poster: document.querySelector('.movie-review__poster'),
+    content: document.querySelector('.movie-review__content'),
+    actorsCardTemplateID: document.getElementById('actors-cards__template'),
+    similarMoviesTemplateID: document.getElementById('similar-movies__template'),
+    recommendMoviesTemplateID: document.getElementById('recommend-movies__template'),
+    movieReviewTemplateID: document.getElementById('movie-review__template'),
 };
 
 export const calcDate = releaseDate => {
@@ -52,6 +56,12 @@ export const getMovieData = async (id) => {
 export const clearResults = () => {
     elements.moviesList.innerHTML = '';
     elements.pages.innerHTML = '';
+};
+
+export const clearResultsMovie = () => {
+    elements.content.innerHTML = '';
+    elements.poster.innerHTML = '';
+
 };
 
 const firstPage = 1;

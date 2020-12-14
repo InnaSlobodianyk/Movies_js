@@ -1,14 +1,19 @@
 .rating {
-    &-wrapper {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+
+    &__wrapper {
         position: relative;
         display: inline-flex;
         flex-direction: column;
+        justify-content: center;
         height: 24px;
-        margin: 0 15px 10px 0;
+        margin: 0 15px 0 0;
     }
 
-    &-base,
-    &-active {
+    &__base,
+    &__active {
         display: flex;
         line-height: 1;
 
@@ -21,14 +26,28 @@
         }
     }
 
-    &-active {
+    &__base {
+        .fa {
+            margin: 0 2px;
+            color: rgba(31, 31, 31, 0.5);
+        }
+    }
+
+    &__active {
         position: absolute;
-        top: 0;
+        top: 50%;
         left: 0;
         right: 0;
+        transform: translateY(-50%);
         flex: none;
         flex-wrap: nowrap;
         color: $base-blue;
         overflow: hidden;
+    }
+
+    &__value {
+        font-size: 22px;
+        font-weight: 900;
+        color: $base-blue;
     }
 }

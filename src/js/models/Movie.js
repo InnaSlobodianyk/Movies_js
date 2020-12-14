@@ -8,7 +8,7 @@ export default class Movie {
 
     async getMovie() {
         try {
-            const res = await axios(`${apiRequestUrl}${this.id}?api_key=${key}`);
+            const res = await axios(`${apiRequestUrl}${this.id}?api_key=${key}&append_to_response=videos`);
             this.title = res.data.title;
             this.overview = res.data.overview;
             this.releaseDate = res.data.release_date;
@@ -22,6 +22,7 @@ export default class Movie {
             this.genres = res.data.genres;
             this.countries = res.data.production_countries;
             this.companies = res.data.production_companies;
+            this.videos = res.data.videos.results;
         } catch(error) {
             console.log(error);
         }
@@ -61,5 +62,33 @@ export default class Movie {
             genresNamesArr.push(el.name);
         });
         this.genresList = genresNamesArr;
+    }
+
+    async getCredits() {
+        try {
+            const res = await axios(`${apiRequestUrl}${this.id}/credits?api_key=${key}`);
+            this.cast = res.data.cast;
+            this.crew = res.data.crew;
+        } catch(error) {
+            console.log(error);
+        }
+    }
+
+    async getSimilarMovies() {
+        try {
+            const res = await axios(`${apiRequestUrl}${this.id}/similar?api_key=${key}`);
+            this.similarMovies = res.data.results;
+        } catch(error) {
+            console.log(error);
+        }
+    }
+
+    async getRecommendMovies() {
+        try {
+            const res = await axios(`${apiRequestUrl}${this.id}/recommendations?api_key=${key}`);
+            this.recommendMovies = res.data.results;
+        } catch(error) {
+            console.log(error);
+        }
     }
 }

@@ -1,4 +1,5 @@
-import {elements, calcDate, calcRatingWidth, limitMovieTitle} from "./base";
+import { classNames } from "../globalClassNames";
+import { elements, calcDate, calcRatingWidth, limitMovieTitle } from "./base";
 import { imageUrl } from "../config";
 import { renderGenresNames } from "./genreView";
 
@@ -24,7 +25,7 @@ const renderPoster = movie => {
 };
 
 export const renderGenres = genres => {
-    const genresWrapper = document.querySelector('.movie-review__genres');
+    const genresWrapper = document.querySelector(classNames.reviewGenresClass);
 
     genres.forEach( el => {
         const markup = `<li class="movie-review__genres-item">${el}</li>`;
@@ -61,13 +62,13 @@ const renderStarIcons = (type) => {
 };
 
 const renderCountries = movie => {
-    const countriesCell = elements.content.querySelector('.movie-review__country-desc');
+    const countriesCell = elements.content.querySelector(classNames.reviewCountriesCellClass);
     const countries = movie.countries;
 
     if(countries) {
         countriesCell.innerHTML = `<ul class="movie-review__country"></ul>`;
 
-        const countryItemsWrapper = countriesCell.querySelector('.movie-review__country');
+        const countryItemsWrapper = countriesCell.querySelector(classNames.reviewCountryWrapperClass);
 
         countries.forEach( el => {
             const countryItemMarkup = `<li class="movie-review__country-item">${el.name}</li>`;
@@ -79,13 +80,13 @@ const renderCountries = movie => {
 };
 
 const renderCompanies = movie => {
-    const companiesCell = elements.content.querySelector('.movie-review__company-desc');
+    const companiesCell = elements.content.querySelector(classNames.reviewCompaniesCellClass);
     const companies = movie.companies;
 
     if(companies) {
         companiesCell.innerHTML = `<ul class="movie-review__company"></ul>`;
 
-        const companyItemsWrapper = companiesCell.querySelector('.movie-review__company');
+        const companyItemsWrapper = companiesCell.querySelector(classNames.reviewCompanyWrapperClass);
 
         companies.forEach( el => {
             const companyItemMarkup = `<li class="movie-review__company-item">${el.name}</li>`;
@@ -124,7 +125,7 @@ const renderTrailers = trailers => {
                                    </div>`;
 
             if(trailers.length > 1) {
-                elements.content.querySelector('.swiper-wrapper').insertAdjacentHTML('beforeend', markupTrailer);
+                elements.content.querySelector(classNames.sliderClass).insertAdjacentHTML('beforeend', markupTrailer);
 
             } else {
                 trailersSection.insertAdjacentHTML('beforeend', markupTrailer);
@@ -134,12 +135,12 @@ const renderTrailers = trailers => {
 };
 
 const renderCast = (actor, placement) => {
-    const castWrapper = placement.querySelector('.movie-review__actors-wrapper');
+    const castWrapper = placement.querySelector(classNames.reviewCastWrapperClass);
     const movieActorCardTmpl = elements.actorsCardTemplateID.content.cloneNode(true);
 
-    movieActorCardTmpl.querySelector('.movie-review__actors-img').src = imageFullUrl(imageUrl, actor.profile_path);
-    movieActorCardTmpl.querySelector('.movie-review__actors-name').innerHTML = actor.name;
-    movieActorCardTmpl.querySelector('.movie-review__actors-character').innerHTML = actor.character;
+    movieActorCardTmpl.querySelector(classNames.reviewCastImgClass).src = imageFullUrl(imageUrl, actor.profile_path);
+    movieActorCardTmpl.querySelector(classNames.reviewCastNameClass).innerHTML = actor.name;
+    movieActorCardTmpl.querySelector(classNames.reviewCastCharacterClass).innerHTML = actor.character;
 
     castWrapper.appendChild(movieActorCardTmpl);
 };
@@ -159,15 +160,15 @@ const renderCastSection = actor => {
 };
 
 const renderSimilarMovies = (similarMovie, placement) => {
-    const similarMoviesWrapper = placement.querySelector('.movie-review__similar-wrapper');
+    const similarMoviesWrapper = placement.querySelector(classNames.reviewSimilarWrapperClass);
     const similarMovieTmpl = elements.similarMoviesTemplateID.content.cloneNode(true);
 
-    similarMovieTmpl.querySelector('.movie-review__similar-img').src = imageFullUrl(imageUrl, similarMovie.poster_path);
-    similarMovieTmpl.querySelector('.movie-review__similar-link').href = `/movie/#${similarMovie.id}`;
-    similarMovieTmpl.querySelector('.movie-review__similar-title').innerHTML = limitMovieTitle(similarMovie.title);
-    similarMovieTmpl.querySelector('.movie-review__similar-release').innerHTML = calcDate(similarMovie.release_date);
-    similarMovieTmpl.querySelector('.movie-review__similar-rate').innerHTML = similarMovie.vote_average;
-    similarMovieTmpl.querySelector('.movie-review__similar-genres').innerHTML = renderGenresNames(similarMovie.genre_ids);
+    similarMovieTmpl.querySelector(classNames.reviewSimilarImgClass).src = imageFullUrl(imageUrl, similarMovie.poster_path);
+    similarMovieTmpl.querySelector(classNames.reviewSimilarLinkClass).href = `/movie/#${similarMovie.id}`;
+    similarMovieTmpl.querySelector(classNames.reviewSimilarTitleClass).innerHTML = limitMovieTitle(similarMovie.title);
+    similarMovieTmpl.querySelector(classNames.reviewSimilarDateClass).innerHTML = calcDate(similarMovie.release_date);
+    similarMovieTmpl.querySelector(classNames.reviewSimilarRateClass).innerHTML = similarMovie.vote_average;
+    similarMovieTmpl.querySelector(classNames.reviewSimilarGenresClass).innerHTML = renderGenresNames(similarMovie.genre_ids);
 
     similarMoviesWrapper.appendChild(similarMovieTmpl);
 };
@@ -187,15 +188,15 @@ const renderSimilarSection = similarMovie => {
 };
 
 const renderRecommendMovies = (recommendMovie, placement) => {
-    const recommendMoviesWrapper = placement.querySelector('.movie-review__recommend-wrapper');
+    const recommendMoviesWrapper = placement.querySelector(classNames.reviewRecommendClass);
     const recommendMovieTmpl = elements.recommendMoviesTemplateID.content.cloneNode(true);
 
-    recommendMovieTmpl.querySelector('.movie-review__recommend-img').src = imageFullUrl(imageUrl, recommendMovie.poster_path);
-    recommendMovieTmpl.querySelector('.movie-review__recommend-link').href = `/movie/#${recommendMovie.id}`;
-    recommendMovieTmpl.querySelector('.movie-review__recommend-title').innerHTML = limitMovieTitle(recommendMovie.title);
-    recommendMovieTmpl.querySelector('.movie-review__recommend-release').innerHTML = calcDate(recommendMovie.release_date);
-    recommendMovieTmpl.querySelector('.movie-review__recommend-rate').innerHTML = recommendMovie.vote_average;
-    recommendMovieTmpl.querySelector('.movie-review__recommend-genres').innerHTML = renderGenresNames(recommendMovie.genre_ids);
+    recommendMovieTmpl.querySelector(classNames.reviewRecommendImgClass).src = imageFullUrl(imageUrl, recommendMovie.poster_path);
+    recommendMovieTmpl.querySelector(classNames.reviewRecommendLinkClass).href = `/movie/#${recommendMovie.id}`;
+    recommendMovieTmpl.querySelector(classNames.reviewRecommendTitleClass).innerHTML = limitMovieTitle(recommendMovie.title);
+    recommendMovieTmpl.querySelector(classNames.reviewRecommendDateClass).innerHTML = calcDate(recommendMovie.release_date);
+    recommendMovieTmpl.querySelector(classNames.reviewRecommendRateClass).innerHTML = recommendMovie.vote_average;
+    recommendMovieTmpl.querySelector(classNames.reviewRecommendGenresClass).innerHTML = renderGenresNames(recommendMovie.genre_ids);
 
     recommendMoviesWrapper.appendChild(recommendMovieTmpl);
 };
@@ -216,24 +217,24 @@ const renderRecommendSection = recommendMovie => {
 
 const renderContent = movie => {
     const movieReviewTmpl = elements.movieReviewTemplateID.content.cloneNode(true);
-    const ratingActive = movieReviewTmpl.querySelector('.rating__active');
+    const ratingActive = movieReviewTmpl.querySelector(classNames.ratingActiveClass);
 
-    movieReviewTmpl.querySelector('.movie-review__title').innerHTML = `<span>${movie.title}</span>`;
-    movieReviewTmpl.querySelector('.rating__base').innerHTML = `${renderStarIcons('base')}`;
-    movieReviewTmpl.querySelector('.rating__value').innerHTML = `${movie.rate}`;
-    movieReviewTmpl.querySelector('.movie-review__release').innerHTML = `${calcDate(movie.releaseDate)}`;
-    movieReviewTmpl.querySelector('.movie-review__country-desc').innerHTML = `${renderRes(movie.countries)}`;
-    movieReviewTmpl.querySelector('.movie-review__slogan-desc').innerHTML = `${movie.tagline}`;
-    movieReviewTmpl.querySelector('.runtime').innerHTML = `<span>${movie.calcRuntime()}</span>`;
+    movieReviewTmpl.querySelector(classNames.reviewTitleClass).innerHTML = `<span>${movie.title}</span>`;
+    movieReviewTmpl.querySelector(classNames.ratingBaseClass).innerHTML = `${renderStarIcons('base')}`;
+    movieReviewTmpl.querySelector(classNames.ratingValueClass).innerHTML = `${movie.rate}`;
+    movieReviewTmpl.querySelector(classNames.reviewDateClass).innerHTML = `${calcDate(movie.releaseDate)}`;
+    movieReviewTmpl.querySelector(classNames.reviewCountriesCellClass).innerHTML = `${renderRes(movie.countries)}`;
+    movieReviewTmpl.querySelector(classNames.reviewSloganClass).innerHTML = `${movie.tagline}`;
+    movieReviewTmpl.querySelector(classNames.runtimeClass).innerHTML = `<span>${movie.calcRuntime()}</span>`;
     ratingActive.style.width = `${calcRatingWidth(movie.rate)}`;
     ratingActive.innerHTML = `${renderStarIcons('active')}`;
 
     if(movie.budget !== 0) {
-        movieReviewTmpl.querySelector('.movie-review__budget-desc').innerHTML = `$ ${changeFormat(movie.budget)}`;
+        movieReviewTmpl.querySelector(classNames.reviewBudgetClass).innerHTML = `$ ${changeFormat(movie.budget)}`;
     }
 
-    movieReviewTmpl.querySelector('.movie-review__homepage-desc').innerHTML = `<a href="${movie.homepage}">${movie.homepage}</a>`;
-    movieReviewTmpl.querySelector('.movie-review__overview-desc').innerHTML = `${movie.overview}`;
+    movieReviewTmpl.querySelector(classNames.reviewUrlClass).innerHTML = `<a href="${movie.homepage}">${movie.homepage}</a>`;
+    movieReviewTmpl.querySelector(classNames.reviewOverviewClass).innerHTML = `${movie.overview}`;
 
     elements.content.appendChild(movieReviewTmpl);
 };

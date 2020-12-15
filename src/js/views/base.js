@@ -1,19 +1,19 @@
-import Movie from "../models/Movie";
+import { classNames } from '../globalClassNames';
 
 export const elements = {
-    slider: document.querySelector('.swiper-wrapper'),
-    moviesList: document.querySelector('.movies-list'),
-    pages: document.querySelector('.pagination'),
-    searchForm: document.querySelector('.search'),
-    searchInput: document.querySelector('.search-field'),
-    sectionHeading: document.querySelector('.section-heading'),
-    sectionMovie: document.querySelector('.section-movie'),
-    poster: document.querySelector('.movie-review__poster'),
-    content: document.querySelector('.movie-review__content'),
-    actorsCardTemplateID: document.getElementById('actors-cards__template'),
-    similarMoviesTemplateID: document.getElementById('similar-movies__template'),
-    recommendMoviesTemplateID: document.getElementById('recommend-movies__template'),
-    movieReviewTemplateID: document.getElementById('movie-review__template'),
+    slider:                     document.querySelector(classNames.sliderClass),
+    moviesList:                 document.querySelector(classNames.moviesListClass),
+    pages:                      document.querySelector(classNames.paginationClass),
+    searchForm:                 document.querySelector(classNames.searchFormClass),
+    searchInput:                document.querySelector(classNames.searchInputClass),
+    sectionHeading:             document.querySelector(classNames.sectionHeadingClass),
+    sectionMovie:               document.querySelector(classNames.sectionMovieClass),
+    poster:                     document.querySelector(classNames.reviewPosterClass),
+    content:                    document.querySelector(classNames.reviewContentClass),
+    actorsCardTemplateID:       document.getElementById(classNames.actorsCardTemplateID),
+    similarMoviesTemplateID:    document.getElementById(classNames.similarMoviesTemplateID),
+    recommendMoviesTemplateID:  document.getElementById(classNames.recommendMoviesTemplateID),
+    movieReviewTemplateID:      document.getElementById(classNames.movieReviewTemplateID),
 };
 
 export const calcDate = releaseDate => {
@@ -47,13 +47,6 @@ export const limitMovieTitle = (title, limit = 28) => {
 export const calcRatingWidth = rating => {
     const ratingValue = rating * 100 / 10;
     return `${ratingValue}%`;
-};
-
-export const getMovieData = async (id) => {
-    const item = new Movie(id);
-    await item.getMovie();
-
-    return item;
 };
 
 export const clearResults = () => {

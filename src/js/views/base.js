@@ -71,3 +71,12 @@ export const renderPagination = (totalPages, page) => {
         elements.pages.insertAdjacentHTML('beforeend', button);
     }
 };
+
+export const checkIsFavorite = (isFavorite, id) => {
+    const iconString = isFavorite ? 'fa-bookmark' : 'fa-bookmark-o';
+    const movieCard = document.getElementById(`trendcard-${id}`);
+
+    if(movieCard) {
+        movieCard.querySelector('.favorites-icon .fa').setAttribute('class', `fa ${iconString}`);
+    }
+};

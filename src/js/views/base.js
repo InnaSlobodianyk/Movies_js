@@ -4,6 +4,9 @@ export const elements = {
     slider: document.querySelector('.swiper-wrapper'),
     moviesList: document.querySelector('.movies-list'),
     pages: document.querySelector('.pagination'),
+    searchForm: document.querySelector('.search'),
+    searchInput: document.querySelector('.search-field'),
+    sectionHeading: document.querySelector('.section-heading'),
 };
 
 export const calcDate = releaseDate => {
@@ -53,21 +56,32 @@ export const clearResults = () => {
 
 const firstPage = 1;
 const createButton = (page, type) => `<a href="#" class="btn btn-primary pagination-${type}" data-goto=${type === 'prev' ? page - firstPage : page + firstPage}>Page ${type === 'prev' ? page - firstPage : page + firstPage}</a>`;
+const clearButtons = () => elements.pages.innerHTML = '';
 
 export const renderPagination = (totalPages, page) => {
     let button;
+
     if(page === firstPage && totalPages > firstPage) {
         button = createButton(page, 'next');
-    }else if(page < totalPages) {
+    } else if(page < totalPages) {
         button = `
                   ${createButton(page, 'prev')}
                   ${createButton(page, 'next')}
         `;
-    }else if(page === totalPages && totalPages > firstPage) {
+    } else if(page === totalPages && totalPages > firstPage) {
         button = createButton(page, 'prev');
     }
 
     if(typeof button !== "undefined" ) {
+        clearButtons();
         elements.pages.insertAdjacentHTML('beforeend', button);
+    }
+};
+
+export const renderImage = (imageUrl, imagePath) => {
+    if(imagePath === null) {
+        return ` `;
+    }else {
+        return `<img src="${imageUrl}${imagePath}" alt="movie image" class="trendcard-img">`;
     }
 };

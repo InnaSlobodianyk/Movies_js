@@ -66,9 +66,9 @@ export default class Movie {
 
     async getCredits() {
         try {
-            const res = await axios(`${apiRequestUrl}${this.id}/credits?api_key=${key}`);
-            this.cast = res.data.cast;
-            this.crew = res.data.crew;
+            const { data } = await axios(`${apiRequestUrl}${this.id}/credits?api_key=${key}`);
+            this.cast = data.cast;
+            this.crew = data.crew;
         } catch(error) {
             console.log(error);
         }
@@ -76,8 +76,8 @@ export default class Movie {
 
     async getSimilarMovies() {
         try {
-            const res = await axios(`${apiRequestUrl}${this.id}/similar?api_key=${key}`);
-            this.similarMovies = res.data.results;
+            const { data } = await axios(`${apiRequestUrl}${this.id}/similar?api_key=${key}`);
+            this.similarMovies = data.results;
         } catch(error) {
             console.log(error);
         }
@@ -85,8 +85,8 @@ export default class Movie {
 
     async getRecommendMovies() {
         try {
-            const res = await axios(`${apiRequestUrl}${this.id}/recommendations?api_key=${key}`);
-            this.recommendMovies = res.data.results;
+            const { data } = await axios(`${apiRequestUrl}${this.id}/recommendations?api_key=${key}`);
+            this.recommendMovies = data.results;
         } catch(error) {
             console.log(error);
         }

@@ -1,7 +1,8 @@
-import { elements, clearResults } from './views/base';
+import { elements, clearResults, checkIsFavorite } from './views/base';
 import Movie from './models/Movie';
 import Slider from './models/Slider';
 import Trend from "./models/Trends";
+import Favorites from './models/Favorites';
 
 import { renderResults } from './views/sliderView';
 import { renderResultsTrends }  from './views/trendsView';
@@ -56,7 +57,16 @@ const controlTrends = async(page) => {
 
         try {
             await state.trends.getTrends();
+            const trends = state.trends.result;
             renderResultsTrends(state.trends.result, state.trends.totalPages, page);
+
+            trends.forEach(el => {
+                if(el.id) {
+                    checkIsFavorite(state.favorites.isFavorite(el.id), el.id);
+                }
+            });
+
+            // controlFavorites();
         } catch (error) {
             console.log(error);
         }
@@ -81,15 +91,76 @@ if(elements.pages) {
 const controlMovie = async (id) => {
     state.movie = new Movie(640);
     await state.movie.getMovie();
+
+    // checkIsFavorite(state.favorites.isFavorite(id), id);
 };
+
+/**
+ * Favorite movies controller
+ **/
+const controlFavorites = (id) => {
+    if(!state.favorites) state.favorites = new Favorites();
+
+    if(!state.favorites.isFavorite(id)) {
+        const res = state.trends.result;
+        const idx = parseInt(res.findIndex(el => el.id === id));
+
+        if(idx !== -1) {
+            const newFavorite = state.favorites.addFavorite(
+                id,
+                res[idx].title,
+                res[idx].release_date,
+                res[idx].vote_average,
+                res[idx].poster_path
+            );
+        }
+        console.log('1');
+        checkIsFavorite(true, id);
+
+    } else {
+        console.log('2');
+        state.favorites.deleteFavorite(id);
+        checkIsFavorite(false, id);
+    }
+
+};
+
+// Restore favorites on page load
+window.addEventListener('load', () => {
+    state.favorites = new Favorites();
+
+    // Restore favorites
+    state.favorites.readStorage();
+    console.log(state.favorites);
+
+    // Toggle favorite menu button
+    // favoritesView.toggleLikeMenu(state.favorites.getNumLikes());
+
+    // Render the existing likes
+    // state.favorites.likes.forEach(like => favoritesView.renderLike(like));
+});
+
+if(elements.moviesList) {
+    elements.moviesList.addEventListener('click', e => {
+        if (e.target.matches('.favorites-icon, .favorites-icon *')) {
+            e.preventDefault();
+            const target = e.target;
+            const id = parseInt(target.parentElement.dataset.hash);
+
+            controlFavorites(id);
+        }
+    });
+}
 
 const loadControllers = async () => {
     if(document.querySelector('.section-movie')) {
         const id = +window.location.hash.replace('#', '');
         await controlMovie(id);
+        await controlFavorites();
     }else {
         await controlSlider(1);
         await controlTrends(1);
+        await controlFavorites();
     }
 };
 

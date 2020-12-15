@@ -1,4 +1,6 @@
+import { classNames } from './globalClassNames';
 import { elements, clearResults, clearResultsMovie } from './views/base';
+
 import Movie from './models/Movie';
 import Slider from './models/Slider';
 import Trend from "./models/Trends";
@@ -31,7 +33,7 @@ const controlSlider = async (page) => {
             await state.slider.getPopulars();
             renderResults(state.slider.result);
 
-            const swiper = new Swiper('.swiper-container', {
+            const swiper = new Swiper(classNames.sliderContainerClass, {
                 loop: true,
                 autoplay: {
                     delay: 5000,
@@ -40,7 +42,7 @@ const controlSlider = async (page) => {
                     crossFade: true
                 },
                 pagination: {
-                    el: '.swiper-pagination',
+                    el: classNames.sliderPaginationClass,
                     type: 'bullets',
                 },
             });
@@ -69,7 +71,7 @@ const controlTrends = async(page) => {
 if(elements.pages) {
     elements.pages.addEventListener('click', e => {
         e.preventDefault();
-        const button = e.target.closest('.btn');
+        const button = e.target.closest(classNames.btnClass);
         if(button) {
             const goToPage = +button.dataset.goto;
             clearResults();
@@ -119,17 +121,17 @@ const controlMovie = async (id) => {
     renderBackground(state.movie.backdropPath);
     renderResultsMovie(state.movie);
 
-    if(document.querySelector('.swiper-wrapper')) {
+    if(document.querySelector(classNames.sliderClass)) {
 
         try {
-            const swiper = new Swiper('.swiper-container', {
+            const swiper = new Swiper(classNames.sliderContainerClass, {
                 loop: true,
                 fadeEffect: {
                     crossFade: true
                 },
                 navigation: {
-                    nextEl: '.swiper-button-next',
-                    prevEl: '.swiper-button-prev',
+                    nextEl: classNames.sliderNextBtnClass,
+                    prevEl: classNames.sliderPrevBtnClass,
                 },
             });
         } catch(error) {
@@ -142,7 +144,7 @@ const controlMovie = async (id) => {
 if(elements.pages) {
     elements.pages.addEventListener('click', e => {
         e.preventDefault();
-        const button = e.target.closest('.btn');
+        const button = e.target.closest(classNames.btnClass);
         if(button) {
             const goToPage = +button.dataset.goto;
             clearResults();

@@ -8,7 +8,7 @@
     }
 
     &__img {
-        box-shadow: 6px 5px 10px -2px black(0.4);
+        box-shadow: 6px 5px 10px -2px colorOpacity($black, 0.4);
         border-radius: $border-radius;
     }
 
@@ -17,7 +17,7 @@
         padding: 30px 20px;
         margin: 0 -15px;
         height: 100%;
-        box-shadow: 6px 5px 10px -2px black(0.4);
+        box-shadow: 6px 5px 10px -2px colorOpacity($black, 0.4);
         border-radius: $border-radius;
         font-size: 16px;
 
@@ -242,10 +242,10 @@
         &-card {
             margin: 0 7px 10px;
             border-radius: $border-radius;
-            box-shadow: 0 2px 8px colorOpacity(#1f1f1f, 0.1);
+            box-shadow: 0 2px 8px colorOpacity($base-grey, 0.1);
             overflow: hidden;
             flex: 0 0 130px;
-            border: 1px solid colorOpacity(#1f1f1f, 0.1);
+            border: 1px solid colorOpacity($base-grey, 0.1);
             display: flex;
             flex-direction: column;
         }
@@ -266,7 +266,7 @@
 
         &-character {
             font-size: 14px;
-            color: colorOpacity(#1f1f1f, 0.5);
+            color: colorOpacity($base-grey, 0.5);
         }
 
         &-img-wrapper {
@@ -276,7 +276,7 @@
         }
 
         &-img {
-            box-shadow: 0 0 10px colorOpacity(#000, 0.65);
+            box-shadow: 0 0 10px colorOpacity($black, 0.65);
         }
     }
 
@@ -314,8 +314,8 @@
             margin: 0 7px 10px;
             flex: 0 0 170px;
             border-radius: $border-radius;
-            box-shadow: 0 2px 8px colorOpacity(#1f1f1f, 0.1);
-            border: 1px solid colorOpacity(#1f1f1f, 0.1);
+            box-shadow: 0 2px 8px colorOpacity($base-grey, 0.1);
+            border: 1px solid colorOpacity($base-grey, 0.1);
         }
 
         &-caption {
@@ -397,7 +397,7 @@
 
         &-release {
             font-size: 14px;
-            color: colorOpacity(#1f1f1f, 0.5);
+            color: colorOpacity($base-grey, 0.5);
         }
 
         &-genres {
@@ -426,7 +426,7 @@
     vertical-align: middle;
 
     &:first-child {
-        color: rgba(31, 31, 31, 0.5);
+        color: colorOpacity($base-grey, 0.5);
         display: none;
 
         @include media(">=tablet") {

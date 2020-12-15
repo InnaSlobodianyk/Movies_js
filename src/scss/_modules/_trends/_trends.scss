@@ -4,7 +4,7 @@
     min-height: 390px;
     max-height: 415px;
     border-radius: $border-radius;
-    box-shadow: 0 2px 10px -2px black(0.4);
+    box-shadow: 0 2px 10px -2px colorOpacity($black, 0.4);
     display: flex;
     flex-direction: column;
 
@@ -35,7 +35,7 @@
     &-description {
         padding: 20px;
         border-radius: $border-radius $border-radius 0 0;
-        background: black(0.8);
+        background: colorOpacity($black, 0.8);
         color: $white;
         position: absolute;
         top: 0;

@@ -29,7 +29,7 @@
     &__base {
         .fa {
             margin: 0 2px;
-            color: rgba(31, 31, 31, 0.5);
+            color: colorOpacity($base-grey, 0.5);
         }
     }
 

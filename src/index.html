@@ -16,6 +16,7 @@
                         <img src="images/movierise-logo.png" alt="logo-movierise">
                     </a>
                 </div>
+
                 <div class="col-12 col-md-7 col-lg-9 d-flex align-items-center justify-content-md-end">
                     <form class="search form-inline justify-content-end">
                         <input class="search-field form-control form-control-sm form-control-underline" type="text"
@@ -25,6 +26,7 @@
                             <i class="fa fa-search text-white"></i>
                         </button>
                     </form>
+
                     <nav class="menu" role="navigation">
                         <a href="#" class="menu-link">
                             <i class="fa fa-bookmark"></i>
@@ -41,6 +43,7 @@
                 <div class="swiper-wrapper">
                     <!-- Slides -->
                 </div>
+
                 <div class="swiper-pagination"></div>
             </div>
         </section>
@@ -52,57 +55,58 @@
                         <h2 class="section-heading">Trending movies</h2>
                     </div>
                 </div>
-                <div class="row movies-list">
-                    <template id="movie-card-template">
-                        <div class="col-12 col-md-4 col-lg-3">
-                            <figure class="trendcard">
-                                <div class="trendcard-thumb">
-                                    <div class="trendcard-rating"></div>
 
-                                    <div class="trendcard-description">
-                                        <div class="trendcard-heading">
-                                            <div class="trendcard-info">
-                                                <a href="" class="trendcard-permalink">
-                                                    <h3 class="trendcard-title"></h3>
-                                                </a>
-                                            </div>
-                                        </div>
+                <div class="row movies-list"></div>
 
-                                        <div class="trendcard-description-content">
-                                            <p></p>
-                                        </div>
-
-                                        <a href="" class="trendcard-btn btn btn-primary">Details</a>
-                                    </div>
-
-                                </div>
-
-                                <figcaption class="trendcard-heading">
-                                    <div class="trendcard-info-wrapper">
-                                        <div class="trendcard-info">
-                                            <a href="" class="trendcard-permalink">
-                                                <h3 class="trendcard-title trendcard-title-cropped"></h3>
-                                            </a>
-                                            <span class="trendcard-release"></span>
-                                        </div>
-
-                                        <div class="trendcard-info-details">
-                                            <a href="#" class="trendcard-icon favorites-icon">
-                                                <i class="fa "></i>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <ul class="genres"></ul>
-                                </figcaption>
-                            </figure>
-                        </div>
-                    </template>
-                </div>
                 <div class="pagination"></div>
             </section>
         </div>
     </main>
     <footer class="footer"></footer>
+    <template id="movie-card-template">
+        <div class="col-12 col-md-4 col-lg-3">
+            <figure class="trendcard">
+                <div class="trendcard-thumb">
+                    <div class="trendcard-rating"></div>
+
+                    <div class="trendcard-description">
+                        <div class="trendcard-heading">
+                            <div class="trendcard-info">
+                                <a href="" class="trendcard-permalink">
+                                    <h3 class="trendcard-title"></h3>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="trendcard-description-content">
+                            <p></p>
+                        </div>
+
+                        <a href="" class="trendcard-btn btn btn-primary">Details</a>
+                    </div>
+
+                </div>
+
+                <figcaption class="trendcard-heading">
+                    <div class="trendcard-info-wrapper">
+                        <div class="trendcard-info">
+                            <a href="" class="trendcard-permalink">
+                                <h3 class="trendcard-title trendcard-title-cropped"></h3>
+                            </a>
+                            <span class="trendcard-release"></span>
+                        </div>
+
+                        <div class="trendcard-info-details">
+                            <a href="#" class="trendcard-icon favorites-icon">
+                                <i class="fa "></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <ul class="genres"></ul>
+                </figcaption>
+            </figure>
+        </div>
+    </template>
 </body>
 </html>

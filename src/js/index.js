@@ -2,10 +2,12 @@ import { elements, clearResults, checkIsFavorite } from './views/base';
 import Movie from './models/Movie';
 import Slider from './models/Slider';
 import Trend from "./models/Trends";
+import Search from './models/Search';
 import Favorites from './models/Favorites';
 
 import { renderResults } from './views/sliderView';
 import { renderResultsTrends }  from './views/trendsView';
+import { getInput, clearInput, renderResultsSearch } from './views/searchView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
 
@@ -86,6 +88,34 @@ if(elements.pages) {
 }
 
 /**
+ * Search controller
+ **/
+const controlSearch = async (page) => {
+    let query;
+
+    if(elements.searchInput.value === '') {
+        query = state.search.query;
+    }else {
+        query = getInput();
+    }
+
+    if(query) {
+        state.search = new Search(query, page);
+        clearInput();
+
+        clearResults();
+        elements.sectionHeading.innerHTML = `Search results "${query}"`;
+
+        try {
+            await state.search.getResults();
+            renderResultsSearch(state.search.result, state.search.totalPages, page);
+        } catch(error) {
+            console.log(error);
+        }
+    }
+};
+
+/**
  * Movie details controller
  **/
 const controlMovie = async (id) => {
@@ -151,6 +181,26 @@ if(elements.moviesList) {
         }
     });
 }
+
+if(elements.pages) {
+    elements.pages.addEventListener('click', e => {
+        e.preventDefault();
+        const button = e.target.closest('.btn');
+        if(button) {
+            const goToPage = +button.dataset.goto;
+            clearResults();
+            if(goToPage && elements.moviesList.parentElement.classList.contains('search-results')) {
+                controlSearch(goToPage);
+            }
+        }
+    });
+}
+
+elements.searchForm.addEventListener('submit', e => {
+    e.preventDefault();
+    elements.moviesList.parentElement.classList.add('search-results');
+    controlSearch(1);
+});
 
 const loadControllers = async () => {
     if(document.querySelector('.section-movie')) {

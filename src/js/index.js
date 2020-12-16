@@ -115,9 +115,6 @@ const controlMovie = async (id) => {
     state.movie = new Movie(id);
     await state.movie.getMovie();
     state.movie.getGenres();
-    await state.movie.getCredits();
-    await state.movie.getSimilarMovies();
-    await state.movie.getRecommendMovies();
     renderBackground(state.movie.backdropPath);
     renderResultsMovie(state.movie);
 

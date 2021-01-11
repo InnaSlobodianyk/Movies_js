@@ -8,20 +8,26 @@ export default class Movie {
 
     async getMovie() {
         try {
-            const res = await axios(`${apiRequestUrl}${this.id}?api_key=${key}`);
-            this.title = res.data.title;
-            this.overview = res.data.overview;
-            this.releaseDate = res.data.release_date;
-            this.runtime = res.data.runtime;
-            this.tagline = res.data.tagline;
-            this.rate = res.data.vote_average;
-            this.budget = res.data.budget;
-            this.homepage = res.data.homepage;
-            this.imagePath = res.data.poster_path;
-            this.backdropPath = res.data.backdrop_path;
-            this.genres = res.data.genres;
-            this.countries = res.data.production_countries;
-            this.companies = res.data.production_companies;
+            const { data } = await axios(`${apiRequestUrl}${this.id}?api_key=${key}&append_to_response=videos,similar,recommendations,credits`);
+            this.title = data.title;
+            this.overview = data.overview;
+            this.releaseDate = data.release_date;
+            this.runtime = data.runtime;
+            this.tagline = data.tagline;
+            this.rate = data.vote_average;
+            this.budget = data.budget;
+            this.homepage = data.homepage;
+            this.imagePath = data.poster_path;
+            this.backdropPath = data.backdrop_path;
+            this.genres = data.genres;
+            this.countries = data.production_countries;
+            this.companies = data.production_companies;
+            this.videos = data.videos.results;
+            this.similarMovies = data.similar.results;
+            this.recommendMovies = data.recommendations.results;
+            this.cast = data.credits.cast;
+            this.crew = data.credits.crew;
+            console.log(data);
         } catch(error) {
             console.log(error);
         }
@@ -52,5 +58,14 @@ export default class Movie {
             return formatTime;
         }
 
+    }
+
+    getGenres() {
+        const genresArr = this.genres;
+        let genresNamesArr = [];
+        genresArr.forEach(el => {
+            genresNamesArr.push(el.name);
+        });
+        this.genresList = genresNamesArr;
     }
 }

@@ -3,6 +3,12 @@
         &-container {
             height: 100%;
             max-height: 600px;
+
+            .rating__base {
+                .fa {
+                    color: inherit;
+                }
+            }
         }
 
         &-slide {
@@ -25,7 +31,7 @@
                 right: 0;
                 bottom: 0;
                 left: 0;
-                background-color: black(0.3);
+                background-color: colorOpacity($black, 0.5);
             }
         }
 
@@ -46,6 +52,6 @@
 .swiper-button-next,
 .swiper-container-rtl .swiper-button-prev {
     &:after {
-        color: white(0.5);
+        color: colorOpacity($white, 0.5);
     }
 }

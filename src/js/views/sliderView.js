@@ -1,7 +1,6 @@
 import { elements, calcDate, limitMovieTitle, calcRatingWidth } from "./base";
 import { imageUrl } from "../config";
 import { renderGenresNames } from "./genreView";
-import Movie from "../models/Movie";
 
 const imageFullUrl = ( imageUrl, imagePath ) => {
     if(imagePath === null) {
@@ -37,14 +36,14 @@ const renderMovie = movie => {
                                     <ul class="genres">${renderGenresNames(movie.genre_ids)}</ul>
                                 </div>
                                 <p>${limitMovieTitle(movie.overview, 360)}</p>
-                                <div class="section-intro-rating">
-                                    <div class="rating-wrapper">
-                                        <div class="rating-base">${renderStarIcons('base')}</div>
-                                        <div class="rating-active" ${calcRatingWidth(movie.vote_average)}>${renderStarIcons('active')}</div>
+                                <div class="rating">
+                                    <div class="rating__wrapper">
+                                        <div class="rating__base">${renderStarIcons('base')}</div>
+                                        <div class="rating__active" style="width: ${calcRatingWidth(movie.vote_average)};">${renderStarIcons('active')}</div>
                                     </div>
-                                    <span>${movie.vote_average}</span>
+                                    <span class="rating__value">${movie.vote_average}</span>
                                 </div>
-                                <a href="movie.html?#${movie.id}" class="btn btn-primary movie-permalink">Details</a>
+                                <a href="movie/#${movie.id}" class="btn btn-primary movie-permalink">Details</a>
                             </div>
                         </div>
                     </li>

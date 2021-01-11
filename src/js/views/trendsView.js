@@ -1,4 +1,5 @@
 import { elements, calcDate, limitMovieTitle, renderPagination } from './base';
+import { classNames } from "../globalClassNames";
 import { imageUrl } from "../config";
 import { renderGenresNames } from "./genreView";
 
@@ -11,24 +12,24 @@ export const renderImage = (imageUrl, imagePath) => {
 };
 
 const renderMovie = movie => {
-    const movieCardTmpl = document.getElementById('movie-card-template').content.cloneNode(true);
+    const movieCardTmpl = document.getElementById(classNames.movieCardTemplateID).content.cloneNode(true);
     const image = renderImage(imageUrl, movie.poster_path);
-    const links = movieCardTmpl.querySelectorAll('.trendcard-permalink');
+    const links = movieCardTmpl.querySelectorAll(classNames.trendcardLinkClass);
 
     for (const link of links) {
-        link.href = `movie.html?#${movie.id}`;
+        link.href = `/movie/#${movie.id}`;
     }
 
-    movieCardTmpl.querySelector('.trendcard').id = `trendcard-${movie.id}`;
-    movieCardTmpl.querySelector('.trendcard-thumb').insertAdjacentHTML('afterbegin', image);
-    movieCardTmpl.querySelector('.trendcard-rating').innerHTML = `<span>${movie.vote_average}</span>`;
-    movieCardTmpl.querySelector('.trendcard-title').innerHTML = `${movie.title}`;
-    movieCardTmpl.querySelector('.trendcard-description-content p').innerHTML = `${limitMovieTitle(movie.overview, 180)}`;
-    movieCardTmpl.querySelector('.trendcard-btn').href = `movie.html?#${movie.id}`;
-    movieCardTmpl.querySelector('.trendcard-title-cropped').innerHTML = `${limitMovieTitle(movie.title)}`;
-    movieCardTmpl.querySelector('.trendcard-release').innerHTML = `${calcDate(movie.release_date)}`;
-    movieCardTmpl.querySelector('.trendcard-icon').dataset.hash = `${movie.id}`;
-    movieCardTmpl.querySelector('.genres').innerHTML = `${renderGenresNames(movie.genre_ids)}`;
+    movieCardTmpl.querySelector(classNames.trendcardClass).id = `trendcard-${movie.id}`;
+    movieCardTmpl.querySelector(classNames.trendcardThumbClass).insertAdjacentHTML('afterbegin', image);
+    movieCardTmpl.querySelector(classNames.trendcardRateClass).innerHTML = `<span>${movie.vote_average}</span>`;
+    movieCardTmpl.querySelector(classNames.trendcardTutleClass).innerHTML = `${movie.title}`;
+    movieCardTmpl.querySelector(classNames.trendcardDescriptionClass).querySelector('p').innerHTML = `${limitMovieTitle(movie.overview, 180)}`;
+    movieCardTmpl.querySelector(classNames.trendcardBtnClass).href = `/movie/#${movie.id}`;
+    movieCardTmpl.querySelector(classNames.trendcardTitleCroppedClass).innerHTML = `${limitMovieTitle(movie.title)}`;
+    movieCardTmpl.querySelector(classNames.trendcardDateClass).innerHTML = `${calcDate(movie.release_date)}`;
+    movieCardTmpl.querySelector(classNames.trendcardIconClass).dataset.hash = `${movie.id}`;
+    movieCardTmpl.querySelector(classNames.genresClass).innerHTML = `${renderGenresNames(movie.genre_ids)}`;
 
     elements.moviesList.appendChild(movieCardTmpl);
 };

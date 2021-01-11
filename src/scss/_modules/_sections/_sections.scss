@@ -54,9 +54,24 @@
             margin-bottom: 10px;
             display: flex;
         }
+    }
 
-        &-rating {
-            margin-bottom: 20px;
+    &-movie {
+        height: 528px;
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: cover;
+        position: relative;
+        margin-bottom: calc(-528px / 2);
+
+        &:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            background: colorOpacity($black, 0.5);
         }
     }
 }

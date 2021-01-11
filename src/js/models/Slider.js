@@ -8,8 +8,8 @@ export default class Slider {
 
     async getPopulars() {
         try {
-            const res = await axios(`${apiRequestUrl}popular?api_key=${key}&page=${this.page}`);
-            this.result = res.data.results;
+            const { data } = await axios(`${apiRequestUrl}popular?api_key=${key}&page=${this.page}`);
+            this.result = data.results;
         } catch(error) {
             console.log(error);
         }

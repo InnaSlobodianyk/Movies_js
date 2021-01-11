@@ -8,6 +8,7 @@ import Favorites from './models/Favorites';
 import { renderResults } from './views/sliderView';
 import { renderResultsTrends }  from './views/trendsView';
 import { getInput, clearInput, renderResultsSearch } from './views/searchView';
+import { toggleFavoriteMenu, renderNumFavorites, renderResultsFavorites } from './views/favoritesView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
 
@@ -68,24 +69,24 @@ const controlTrends = async(page) => {
                 }
             });
 
-            // controlFavorites();
+            controlFavorites();
         } catch (error) {
             console.log(error);
         }
     }
 };
 
-if(elements.pages) {
-    elements.pages.addEventListener('click', e => {
-        e.preventDefault();
-        const button = e.target.closest('.btn');
-        if(button) {
-            const goToPage = +button.dataset.goto;
-            clearResults();
-            controlTrends(goToPage);
-        }
-    });
-}
+// if(elements.pages) {
+//     elements.pages.addEventListener('click', e => {
+//         e.preventDefault();
+//         const button = e.target.closest('.btn');
+//         if(button) {
+//             const goToPage = +button.dataset.goto;
+//             clearResults();
+//             controlTrends(goToPage);
+//         }
+//     });
+// }
 
 /**
  * Search controller
@@ -108,7 +109,16 @@ const controlSearch = async (page) => {
 
         try {
             await state.search.getResults();
-            renderResultsSearch(state.search.result, state.search.totalPages, page);
+            const searchResults = state.search.result;
+            renderResultsSearch(searchResults, state.search.totalPages, page);
+
+            searchResults.forEach(el => {
+                if(el.id) {
+                    checkIsFavorite(state.favorites.isFavorite(el.id), el.id);
+                }
+            });
+
+            controlFavorites();
         } catch(error) {
             console.log(error);
         }
@@ -131,9 +141,17 @@ const controlMovie = async (id) => {
 const controlFavorites = (id) => {
     if(!state.favorites) state.favorites = new Favorites();
 
-    if(!state.favorites.isFavorite(id)) {
+    if(!state.favorites.isFavorite(id) && state.trends) {
+        console.log(state.trends.result);
+        console.log('55');
         const res = state.trends.result;
         const idx = parseInt(res.findIndex(el => el.id === id));
+
+        res.forEach(el => {
+            if(el.id) {
+                checkIsFavorite(state.favorites.isFavorite(el.id), el.id);
+            }
+        });
 
         if(idx !== -1) {
             const newFavorite = state.favorites.addFavorite(
@@ -141,18 +159,29 @@ const controlFavorites = (id) => {
                 res[idx].title,
                 res[idx].release_date,
                 res[idx].vote_average,
-                res[idx].poster_path
+                res[idx].poster_path,
+                res[idx].overview,
+                res[idx].genre_ids
             );
         }
         console.log('1');
         checkIsFavorite(true, id);
+        console.log(state.favorites);
 
+    } else if(!state.favorites.isFavorite(id) && !state.trends) {
+       console.log('888');
+        renderResultsFavorites(state.favorites.favorites);
     } else {
         console.log('2');
         state.favorites.deleteFavorite(id);
         checkIsFavorite(false, id);
+        console.log(state.favorites);
     }
 
+    const numFavorites = state.favorites.getNumFavorites();
+
+    toggleFavoriteMenu(numFavorites);
+    renderNumFavorites(numFavorites);
 };
 
 // Restore favorites on page load
@@ -165,9 +194,11 @@ window.addEventListener('load', () => {
 
     // Toggle favorite menu button
     // favoritesView.toggleLikeMenu(state.favorites.getNumLikes());
+     checkIsFavorite(state.favorites.getNumFavorites());
 
     // Render the existing likes
-    // state.favorites.likes.forEach(like => favoritesView.renderLike(like));
+    // state.favorites.favorites.forEach(favorite => favoritesView.renderFavorite(favorite));
+
 });
 
 if(elements.moviesList) {
@@ -191,6 +222,8 @@ if(elements.pages) {
             clearResults();
             if(goToPage && elements.moviesList.parentElement.classList.contains('search-results')) {
                 controlSearch(goToPage);
+            } else {
+                controlTrends(goToPage);
             }
         }
     });
@@ -207,7 +240,9 @@ const loadControllers = async () => {
         const id = +window.location.hash.replace('#', '');
         await controlMovie(id);
         await controlFavorites();
-    }else {
+    } else if(document.querySelector('.section-favorites')) {
+        await controlFavorites();
+    } else {
         await controlSlider(1);
         await controlTrends(1);
         await controlFavorites();

@@ -21,6 +21,10 @@ module.exports = {
             template: './src/index.html'
         }),
         new HtmlWebpackPlugin({
+            filename: 'movie/index.html',
+            template: './src/movie/index.html'
+        }),
+        new HtmlWebpackPlugin({
             filename: 'favorites/index.html',
             template: './src/favorites/index.html'
         }),

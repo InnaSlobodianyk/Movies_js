@@ -1,15 +1,36 @@
 .favorites-icon {
     cursor: pointer;
+    position: relative;
+    width: 20px;
+    height: 28px;
+
+    &:hover {
+        .fa-bookmark-o {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .fa-bookmark {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
 
     .fa {
         font-size: 28px;
         align-self: flex-end;
         color: $base-blue;
+        position: absolute;
+        transition: all $animation-speed $animation-effect;
     }
 
     .fa-bookmark-o {
-        &:hover {
-            color: $base-blue;
-        }
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .fa-bookmark {
+        opacity: 0;
+        visibility: hidden;
     }
 }

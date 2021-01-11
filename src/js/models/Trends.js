@@ -8,10 +8,9 @@ export default class Trend {
 
     async getTrends() {
         try {
-            const res = await axios(`${apiRequestTrendsUrl}?api_key=${key}&page=${this.page}`);
-            this.result = res.data.results;
-            this.totalResults = res.data.total_results;
-            this.totalPages = res.data.total_pages;
+            const { data } = await axios(`${apiRequestTrendsUrl}?api_key=${key}&page=${this.page}`);
+            this.result = data.results;
+            this.totalPages = data.total_pages;
         } catch(error) {
             console.log(error);
         }

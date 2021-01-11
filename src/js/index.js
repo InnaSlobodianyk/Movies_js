@@ -1,4 +1,6 @@
-import { elements, clearResults, checkIsFavorite } from './views/base';
+import { classNames } from './globalClassNames';
+import { elements, clearResults, clearResultsMovie, checkIsFavorite } from './views/base';
+
 import Movie from './models/Movie';
 import Slider from './models/Slider';
 import Trend from "./models/Trends";
@@ -8,6 +10,7 @@ import Favorites from './models/Favorites';
 import { renderResults } from './views/sliderView';
 import { renderResultsTrends }  from './views/trendsView';
 import { getInput, clearInput, renderResultsSearch } from './views/searchView';
+import { renderBackground, renderResultsMovie } from './views/movieView';
 import { toggleFavoriteMenu, renderNumFavorites, renderResultsFavorites } from './views/favoritesView';
 
 import Swiper from '../../node_modules/swiper/js/swiper.min';
@@ -32,7 +35,7 @@ const controlSlider = async (page) => {
             await state.slider.getPopulars();
             renderResults(state.slider.result);
 
-            const swiper = new Swiper('.swiper-container', {
+            const swiper = new Swiper(classNames.sliderContainerClass, {
                 loop: true,
                 autoplay: {
                     delay: 5000,
@@ -41,7 +44,7 @@ const controlSlider = async (page) => {
                     crossFade: true
                 },
                 pagination: {
-                    el: '.swiper-pagination',
+                    el: classNames.sliderPaginationClass,
                     type: 'bullets',
                 },
             });
@@ -79,7 +82,7 @@ const controlTrends = async(page) => {
 // if(elements.pages) {
 //     elements.pages.addEventListener('click', e => {
 //         e.preventDefault();
-//         const button = e.target.closest('.btn');
+//         const button = e.target.closest(classNames.btnClass);
 //         if(button) {
 //             const goToPage = +button.dataset.goto;
 //             clearResults();
@@ -129,10 +132,32 @@ const controlSearch = async (page) => {
  * Movie details controller
  **/
 const controlMovie = async (id) => {
-    state.movie = new Movie(640);
+    state.movie = new Movie(id);
     await state.movie.getMovie();
+    state.movie.getGenres();
+    renderBackground(state.movie.backdropPath);
+    renderResultsMovie(state.movie);
+
+    if(document.querySelector(classNames.sliderClass)) {
+
+        try {
+            const swiper = new Swiper(classNames.sliderContainerClass, {
+                loop: true,
+                fadeEffect: {
+                    crossFade: true
+                },
+                navigation: {
+                    nextEl: classNames.sliderNextBtnClass,
+                    prevEl: classNames.sliderPrevBtnClass,
+                },
+            });
+        } catch(error) {
+            console.log(error);
+        }
+    }
 
     // checkIsFavorite(state.favorites.isFavorite(id), id);
+
 };
 
 /**
@@ -216,7 +241,7 @@ if(elements.moviesList) {
 if(elements.pages) {
     elements.pages.addEventListener('click', e => {
         e.preventDefault();
-        const button = e.target.closest('.btn');
+        const button = e.target.closest(classNames.btnClass);
         if(button) {
             const goToPage = +button.dataset.goto;
             clearResults();
@@ -236,13 +261,19 @@ elements.searchForm.addEventListener('submit', e => {
 });
 
 const loadControllers = async () => {
-    if(document.querySelector('.section-movie')) {
+    if(elements.sectionMovie) {
         const id = +window.location.hash.replace('#', '');
         await controlMovie(id);
+
+        window.onhashchange = async () => {
+            const idNew = window.location.hash.replace('#', '');
+            clearResultsMovie();
+            await controlMovie(idNew);
+        };
         await controlFavorites();
     } else if(document.querySelector('.section-favorites')) {
         await controlFavorites();
-    } else {
+    }  else {
         await controlSlider(1);
         await controlTrends(1);
         await controlFavorites();

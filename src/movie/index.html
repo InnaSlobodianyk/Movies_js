@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700,900&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+    <title>Movies</title>
+</head>
+
+<body class="site">
+    <header class="header d-flex align-items-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-5 col-lg-3">
+                    <a href="../index.html" class="header-logo d-block">
+                        <img src="../images/movierise-logo.png" alt="logo-movierise">
+                    </a>
+                </div>
+
+                <div class="col-12 col-md-7 col-lg-9 d-flex align-items-center justify-content-md-end">
+                    <form class="search form-inline justify-content-end">
+                        <input class="search-field form-control form-control-sm form-control-underline" type="text"
+                               placeholder="Search"
+                               aria-label="Search">
+                        <button type="submit" class="btn btn-small">
+                            <i class="fa fa-search text-white"></i>
+                        </button>
+                    </form>
+
+                    <nav class="menu" role="navigation">
+                        <a href="#" class="menu-link">
+                            <i class="fa fa-bookmark"></i>
+                            <span class="menu-link-name">Favorites</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="section-intro section-movie"></section>
+
+        <section class="section section-movie-review movie-review">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-md-4 col-lg-4">
+                        <div class="movie-review__poster"></div>
+                    </div>
+                    <div class="col-12 col-md-8 col-lg-8">
+                        <div class="movie-review__content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <template id="movie-review__template">
+        <div class="movie-review__heading">
+            <h3 class="movie-review__title"></h3>
+            <a href="#" class="favorites-icon">
+                <i class="fa fa-bookmark-o"></i>
+                <i class="fa fa-bookmark"></i>
+            </a>
+        </div>
+
+        <div class="movie-review__subheading">
+            <div class="movie-review__info">
+                <span class="movie-review__release"></span>
+                <ul class="movie-review__genres"></ul>
+            </div>
+
+            <div class="movie-review__rating rating">
+                <div class="rating__wrapper">
+                    <div class="rating__base"></div>
+                    <div class="rating__active"></div>
+                </div>
+
+                <span class="movie-review__rating-value rating__value"></span>
+            </div>
+        </div>
+
+        <table class="movie-review__table table table-striped movie-review__section">
+            <tbody>
+                <tr>
+                    <td>Country</td>
+                    <td class="movie-review__country-desc" data-label="Country"></td>
+                </tr>
+                <tr>
+                    <td>Slogan</td>
+                    <td class="movie-review__slogan-desc" data-label="Slogan"></td>
+                </tr>
+                <tr>
+                    <td>Runtime</td>
+                    <td data-label="Runtime">
+                        <div class="runtime"></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Budget</td>
+                    <td class="movie-review__budget-desc" data-label="Budget"></td>
+                </tr>
+                <tr>
+                    <td>Homepage</td>
+                    <td class="movie-review__homepage-desc" data-label="Homepage"></td>
+                </tr>
+                <tr>
+                    <td>Production companies</td>
+                    <td class="movie-review__company-desc" data-label="Production companies"></td>
+                </tr>
+                <tr>
+                    <td>Overview</td>
+                    <td class="movie-review__overview-desc" data-label="Overview"></td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="actors-cards__template">
+        <li class="movie-review__actors-card">
+            <figure class="movie-review__actors-img-wrapper">
+                <img src="" class="movie-review__actors-img">
+            </figure>
+
+            <div class="movie-review__actors-description">
+                <div class="movie-review__actors-name"></div>
+                <div class="movie-review__actors-character"></div>
+            </div>
+        </li>
+    </template>
+
+    <template id="similar-movies__template">
+        <li class="movie-review__similar-card">
+            <figure class="movie-review__similar-img-wrapper">
+                <img src="" class="movie-review__similar-img">
+
+                <figcaption class="movie-review__similar-caption">
+                    <ul class="movie-review__similar-genres"></ul>
+                </figcaption>
+            </figure>
+
+            <div class="movie-review__similar-description">
+                <a href="" class="movie-review__similar-link">
+                    <div class="movie-review__similar-title"></div>
+                </a>
+
+                <div class="movie-review__similar-content">
+                    <div class="movie-review__similar-release"></div>
+
+                    <div class="movie-review__rating-value movie-review__rating-value--sm movie-review__similar-rate"></div>
+                </div>
+            </div>
+        </li>
+    </template>
+
+    <template id="recommend-movies__template">
+        <li class="movie-review__recommend-card">
+            <figure class="movie-review__recommend-img-wrapper">
+                <img src="" class="movie-review__recommend-img">
+
+                <figcaption class="movie-review__recommend-caption">
+                    <ul class="movie-review__recommend-genres"></ul>
+                </figcaption>
+            </figure>
+
+            <div class="movie-review__recommend-description">
+                <a href="" class="movie-review__recommend-link">
+                    <div class="movie-review__recommend-title"></div>
+                </a>
+
+                <div class="movie-review__recommend-content">
+                    <div class="movie-review__recommend-release"></div>
+
+                    <div
+                        class="movie-review__rating-value movie-review__rating-value--sm movie-review__recommend-rate"></div>
+                </div>
+            </div>
+        </li>
+    </template>
+</body>
+</html>

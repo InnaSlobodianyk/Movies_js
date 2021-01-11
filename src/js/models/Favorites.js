@@ -3,13 +3,15 @@ export default class Favorites {
         this.favorites = [];
     }
 
-    addFavorite(id, title, date, rating, img) {
+    addFavorite(id, title, releaseDate, rate, image, overview, genres) {
         const favorite = {
             id,
             title,
-            date,
-            rating,
-            img
+            releaseDate,
+            rate,
+            image,
+            overview,
+            genres
         };
         this.favorites.push(favorite);
         this.persistData();

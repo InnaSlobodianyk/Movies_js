@@ -17,4 +17,51 @@
     &-logo {
         max-height: 64px;
     }
+
+    &-menu {
+        margin-left: 20px;
+
+        &__link {
+            color: $base-blue;
+            transition: color $animation-speed $animation-effect;
+            font-size: 17px;
+            display: flex;
+
+            &:hover {
+                color: darken($base-blue, 15%);
+
+                .header-menu__num {
+                    background-color: transparent;
+                    color: $base-blue;
+                }
+            }
+        }
+
+        &__link-name {
+            margin-left: 10px;
+        }
+
+        &__num {
+            font-size: 14px;
+            font-weight: 700;
+            color: $white;
+            background-color: $base-blue;
+            border: 1px solid darken($base-blue, 15%);
+            border-radius: $border-radius;
+            padding: 2px 5px;
+            margin-left: 10px;
+            min-width: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 5px 5px 10px -2px colorOpacity($black, 0.4);
+            transition: all $animation-speed $animation-effect;
+            visibility: hidden;
+
+            &:hover {
+                background-color: transparent;
+                color: $base-blue;
+            }
+        }
+    }
 }

@@ -9,7 +9,7 @@ export const clearInput = () => {
     elements.searchInput.value = '';
 };
 
-const renderMovie = movie => {
+const renderMovie = ( movie, isFavorite ) => {
     const movieCardTmpl = document.getElementById('movie-card-template').content.cloneNode(true);
     const image = renderImage(imageUrl, movie.poster_path);
     const links = movieCardTmpl.querySelectorAll('.trendcard-permalink');
@@ -29,10 +29,16 @@ const renderMovie = movie => {
     movieCardTmpl.querySelector('.trendcard-icon').dataset.hash = `${movie.id}`;
     movieCardTmpl.querySelector('.genres').innerHTML = `${renderGenresNames(movie.genre_ids)}`;
 
+    if(isFavorite) {
+        movieCardTmpl.querySelector('.trendcard-icon .fa').classList.add('fa-bookmark');
+    } else {
+        movieCardTmpl.querySelector('.trendcard-icon .fa').classList.add('fa-bookmark-o');
+    }
+
     elements.moviesList.appendChild(movieCardTmpl);
 };
 
-export const renderResultsSearch = (movies, totalPages, page) =>  {
+export const renderResultsSearch = (movies, totalPages, page, isFavorite) =>  {
     movies.forEach(el => renderMovie(el));
     renderPagination(totalPages, page);
 };

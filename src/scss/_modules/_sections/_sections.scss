@@ -19,6 +19,7 @@
             top: 0;
             color: $white;
             font-size: 15px;
+            padding-top: 40px;
 
             @include media(">=tablet") {
                 position: absolute;
@@ -76,7 +77,11 @@
     }
 
     &-favorites {
-        padding-top: 100px;
+        padding-top: 145px;
+
+        @include media(">=tablet") {
+            padding-top: 100px;
+        }
     }
 }
 

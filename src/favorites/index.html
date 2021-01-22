@@ -8,7 +8,7 @@
     <title>Movies</title>
 </head>
 <body class="site">
-<header class="header d-flex align-items-center">
+<header class="header header--dark d-flex align-items-center">
     <div class="container">
         <div class="row">
             <div class="col-12 col-md-5 col-lg-3">
@@ -28,7 +28,7 @@
                 </form>
 
                 <nav class="header-menu" role="navigation">
-                    <a href="#" class="header-menu__link">
+                    <a href="/favorites/" class="header-menu__link">
                         <i class="fa fa-bookmark"></i>
                         <span class="header-menu__link-name">Favorites</span>
                         <span class="header-menu__num"></span>
@@ -47,14 +47,14 @@
                 </div>
             </div>
 
-            <div class="row movies-list"></div>
+            <div class="row movies-list is-favorite"></div>
 
             <div class="pagination"></div>
         </section>
     </div>
 </main>
 <footer class="footer"></footer>
-<template id="movie-card-template">
+<template id="movie-card__template">
     <div class="col-12 col-md-4 col-lg-3">
         <figure class="trendcard">
             <div class="trendcard-thumb">

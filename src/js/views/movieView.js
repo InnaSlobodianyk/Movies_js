@@ -3,7 +3,7 @@ import { elements, calcDate, calcRatingWidth, limitMovieTitle } from "./base";
 import { imageUrl } from "../config";
 import { renderGenresNames } from "./genreView";
 
-const imageFullUrl = (imageUrl, imagePath) => {
+const imageFullUrl = ( imageUrl, imagePath ) => {
     if(imagePath === null) {
         return ` `;
     }else {
@@ -108,15 +108,15 @@ const renderTrailers = trailers => {
 
         if(trailers.length > 1) {
             trailersSection.innerHTML += `
-                                    <div class="swiper-container">
-                                        <div class="swiper-wrapper">
-                                            <!-- Slides -->
+                                        <div class="swiper-container">
+                                            <div class="swiper-wrapper">
+                                                <!-- Slides -->
+                                            </div>
+                                            
+                                            <div class="swiper-button-prev"></div>
+                                            <div class="swiper-button-next"></div>
                                         </div>
-                                        
-                                        <div class="swiper-button-prev"></div>
-                                        <div class="swiper-button-next"></div>
-                                    </div>
-                                    `;
+                                        `;
         }
 
         trailers.forEach(el => {
@@ -134,7 +134,7 @@ const renderTrailers = trailers => {
     }
 };
 
-const renderCast = (actor, placement) => {
+const renderCast = ( actor, placement ) => {
     const castWrapper = placement.querySelector(classNames.reviewCastWrapperClass);
     const movieActorCardTmpl = elements.actorsCardTemplateID.content.cloneNode(true);
 
@@ -159,7 +159,7 @@ const renderCastSection = actor => {
     }
 };
 
-const renderSimilarMovies = (similarMovie, placement) => {
+const renderSimilarMovies = ( similarMovie, placement ) => {
     const similarMoviesWrapper = placement.querySelector(classNames.reviewSimilarWrapperClass);
     const similarMovieTmpl = elements.similarMoviesTemplateID.content.cloneNode(true);
 
@@ -187,7 +187,7 @@ const renderSimilarSection = similarMovie => {
     }
 };
 
-const renderRecommendMovies = (recommendMovie, placement) => {
+const renderRecommendMovies = ( recommendMovie, placement ) => {
     const recommendMoviesWrapper = placement.querySelector(classNames.reviewRecommendClass);
     const recommendMovieTmpl = elements.recommendMoviesTemplateID.content.cloneNode(true);
 
@@ -215,7 +215,7 @@ const renderRecommendSection = recommendMovie => {
     }
 };
 
-const renderContent = movie => {
+const renderContent = ( movie, isFavorite ) => {
     const movieReviewTmpl = elements.movieReviewTemplateID.content.cloneNode(true);
     const ratingActive = movieReviewTmpl.querySelector(classNames.ratingActiveClass);
 
@@ -226,6 +226,7 @@ const renderContent = movie => {
     movieReviewTmpl.querySelector(classNames.reviewCountriesCellClass).innerHTML = `${renderRes(movie.countries)}`;
     movieReviewTmpl.querySelector(classNames.reviewSloganClass).innerHTML = `${movie.tagline}`;
     movieReviewTmpl.querySelector(classNames.runtimeClass).innerHTML = `<span>${movie.calcRuntime()}</span>`;
+    movieReviewTmpl.querySelector(classNames.reviewFavoriteIcon).dataset.hash = `${movie.id}`;
     ratingActive.style.width = `${calcRatingWidth(movie.rate)}`;
     ratingActive.innerHTML = `${renderStarIcons('active')}`;
 
@@ -236,10 +237,16 @@ const renderContent = movie => {
     movieReviewTmpl.querySelector(classNames.reviewUrlClass).innerHTML = `<a href="${movie.homepage}">${movie.homepage}</a>`;
     movieReviewTmpl.querySelector(classNames.reviewOverviewClass).innerHTML = `${movie.overview}`;
 
+    if(isFavorite) {
+        movieReviewTmpl.querySelector(classNames.movieFavoriteIconClass).classList.add('fa-bookmark');
+    } else {
+        movieReviewTmpl.querySelector(classNames.movieFavoriteIconClass).classList.add('fa-bookmark-o');
+    }
+
     elements.content.appendChild(movieReviewTmpl);
 };
 
-export const renderResultsMovie = (el) => {
+export const renderResultsMovie = ( el ) => {
     renderPoster(el);
     renderContent(el);
     renderCountries(el);

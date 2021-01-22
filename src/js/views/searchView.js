@@ -15,7 +15,7 @@ const renderMovie = ( movie, isFavorite ) => {
     const links = movieCardTmpl.querySelectorAll(classNames.trendcardLinkClass);
 
     for (const link of links) {
-        link.href = `movie/#${movie.id}`;
+        link.href = `../movie/#${movie.id}`;
     }
 
     movieCardTmpl.querySelector(classNames.trendcardClass).id = `trendcard-${movie.id}`;
@@ -23,7 +23,7 @@ const renderMovie = ( movie, isFavorite ) => {
     movieCardTmpl.querySelector(classNames.trendcardRateClass).innerHTML = `<span>${movie.vote_average}</span>`;
     movieCardTmpl.querySelector(classNames.trendcardTutleClass).innerHTML = `${movie.title}`;
     movieCardTmpl.querySelector(classNames.trendcardDescriptionClass).querySelector('p').innerHTML = `${limitMovieTitle(movie.overview, 180)}`;
-    movieCardTmpl.querySelector(classNames.trendcardBtnClass).href = `movie/#${movie.id}`;
+    movieCardTmpl.querySelector(classNames.trendcardBtnClass).href = `../movie/#${movie.id}`;
     movieCardTmpl.querySelector(classNames.trendcardTitleCroppedClass).innerHTML = `${limitMovieTitle(movie.title)}`;
     movieCardTmpl.querySelector(classNames.trendcardDateClass).innerHTML = `${calcDate(movie.release_date)}`;
     movieCardTmpl.querySelector(classNames.trendcardIconClass).dataset.hash = `${movie.id}`;

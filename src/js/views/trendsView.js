@@ -3,7 +3,7 @@ import { classNames } from "../globalClassNames";
 import { imageUrl } from "../config";
 import { renderGenresNames } from "./genreView";
 
-export const renderImage = (imageUrl, imagePath) => {
+export const renderImage = ( imageUrl, imagePath ) => {
     if(imagePath === null) {
         return ` `;
     }else {
@@ -11,7 +11,7 @@ export const renderImage = (imageUrl, imagePath) => {
     }
 };
 
-const renderMovie = ( movie, isFavorite) => {
+const renderMovie = ( movie, isFavorite ) => {
     const movieCardTmpl = document.getElementById(classNames.movieCardTemplateID).content.cloneNode(true);
     const image = renderImage(imageUrl, movie.poster_path);
     const links = movieCardTmpl.querySelectorAll(classNames.trendcardLinkClass);
@@ -32,15 +32,15 @@ const renderMovie = ( movie, isFavorite) => {
     movieCardTmpl.querySelector(classNames.genresClass).innerHTML = `${renderGenresNames(movie.genre_ids)}`;
 
     if(isFavorite) {
-        movieCardTmpl.querySelector('.trendcard-icon .fa').classList.add('fa-bookmark');
+        movieCardTmpl.querySelector(classNames.trendcardFavoriteIconClass).classList.add('fa-bookmark');
     } else {
-        movieCardTmpl.querySelector('.trendcard-icon .fa').classList.add('fa-bookmark-o');
+        movieCardTmpl.querySelector(classNames.trendcardFavoriteIconClass).classList.add('fa-bookmark-o');
     }
 
     elements.moviesList.appendChild(movieCardTmpl);
 };
 
-export const renderResultsTrends = (movies, totalPages, page, isFavorite) =>  {
+export const renderResultsTrends = ( movies, totalPages, page ) =>  {
     movies.forEach(el => renderMovie(el));
-    renderPagination(totalPages, page);
+    renderPagination( totalPages, page );
 };

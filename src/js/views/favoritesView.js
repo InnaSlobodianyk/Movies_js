@@ -2,56 +2,61 @@ import { calcDate, elements, limitMovieTitle, renderPagination } from './base';
 import { imageUrl } from "../config";
 import { renderImage } from "./trendsView";
 import { renderGenresNames } from "./genreView";
-// export const toggleFavoriteBtn = ( isFavorite, id ) => {
-//     const iconString = isFavorite ? 'fa-bookmark' : 'fa-bookmark-o';
-//     const movieCard = document.getElementById(`trendcard-${id}`);
-//
-//     if(movieCard) {
-//         movieCard.querySelector('.favorites-icon .fa').setAttribute('class', `fa ${iconString}`);
-//     }
-// };
-
-export const deleteFavorite = id => {
-
-};
+import { classNames } from "../globalClassNames";
 
 export const toggleFavoriteMenu = numFavorites => {
-    document.querySelector('.header-menu__num').style.visibility = numFavorites > 0 ? 'visible' : 'hidden';
+    document.querySelector(classNames.headerFavoriteNumClass).style.visibility = numFavorites > 0 ? 'visible' : 'hidden';
 };
 
 export const renderNumFavorites = numFavorites => {
-    console.log('numFavorites: ' + numFavorites);
-    document.querySelector('.header-menu__num').innerHTML = `${numFavorites}`;
+    document.querySelector(classNames.headerFavoriteNumClass).innerHTML = `${numFavorites}`;
 };
 
-export const renderFavorite = ( favorite, isFavorite ) => {
-    const favoriteCardTmpl = document.getElementById('movie-card-template').content.cloneNode(true);
-    const image = renderImage(imageUrl, favorite.image);
-    const links = favoriteCardTmpl.querySelectorAll('.trendcard-permalink');
+export const renderFavorite = favorite => {
+    const favoriteCardTmplEl = elements.movieCardTemplateID;
 
-    for (const link of links) {
-        link.href = `movie.html?#${favorite.id}`;
+    if(favoriteCardTmplEl) {
+        const favoriteCardTmpl = favoriteCardTmplEl.content.cloneNode(true);
+        const image = renderImage(imageUrl, favorite.image);
+        const links = favoriteCardTmpl.querySelectorAll(classNames.trendcardLinkClass);
+
+        for (const link of links) {
+            link.href = `/movie/#${favorite.id}`;
+        }
+
+        favoriteCardTmpl.querySelector(classNames.trendcardClass).id = `trendcard-${favorite.id}`;
+        favoriteCardTmpl.querySelector(classNames.trendcardThumbClass).insertAdjacentHTML('afterbegin', image);
+        favoriteCardTmpl.querySelector(classNames.trendcardRateClass).innerHTML = `<span>${favorite.rate}</span>`;
+        favoriteCardTmpl.querySelector(classNames.trendcardTutleClass).innerHTML = `${favorite.title}`;
+        favoriteCardTmpl.querySelector(classNames.trendcardDescriptionClass).querySelector('p').innerHTML = `${limitMovieTitle(favorite.overview, 180)}`;
+        favoriteCardTmpl.querySelector(classNames.trendcardBtnClass).href = `/movie/#${favorite.id}`;
+        favoriteCardTmpl.querySelector(classNames.trendcardTitleCroppedClass).innerHTML = `${limitMovieTitle(favorite.title)}`;
+        favoriteCardTmpl.querySelector(classNames.trendcardDateClass).innerHTML = `${calcDate(favorite.releaseDate)}`;
+        favoriteCardTmpl.querySelector(classNames.trendcardIconClass).dataset.hash = `${favorite.id}`;
+        favoriteCardTmpl.querySelector(classNames.genresClass).innerHTML = `${renderGenresNames(favorite.genres)}`;
+        favoriteCardTmpl.querySelector(classNames.favoriteIconClass).classList.add('fa-bookmark');
+
+        elements.moviesList.appendChild(favoriteCardTmpl);
+    }
+};
+
+export const renderPages = ( moviesArr ) => {
+    let itemsNumber = 20;
+    let moviesArrNew = [];
+
+    for (let i = 0; i < Math.ceil(moviesArr.length/itemsNumber); i++){
+        moviesArrNew[i] = moviesArr.slice((i*itemsNumber), (i*itemsNumber) + itemsNumber);
     }
 
-    favoriteCardTmpl.querySelector('.trendcard').id = `trendcard-${favorite.id}`;
-    favoriteCardTmpl.querySelector('.trendcard-thumb').insertAdjacentHTML('afterbegin', image);
-    favoriteCardTmpl.querySelector('.trendcard-rating').innerHTML = `<span>${favorite.rate}</span>`;
-    favoriteCardTmpl.querySelector('.trendcard-title').innerHTML = `${favorite.title}`;
-    favoriteCardTmpl.querySelector('.trendcard-description-content p').innerHTML = `${limitMovieTitle(favorite.overview, 180)}`;
-    favoriteCardTmpl.querySelector('.trendcard-btn').href = `movie.html?#${favorite.id}`;
-    favoriteCardTmpl.querySelector('.trendcard-title-cropped').innerHTML = `${limitMovieTitle(favorite.title)}`;
-    favoriteCardTmpl.querySelector('.trendcard-release').innerHTML = `${calcDate(favorite.releaseDate)}`;
-    favoriteCardTmpl.querySelector('.trendcard-icon').dataset.hash = `${favorite.id}`;
-    favoriteCardTmpl.querySelector('.genres').innerHTML = `${renderGenresNames(favorite.genres)}`;
-    favoriteCardTmpl.querySelector('.trendcard-icon .fa').classList.add('fa-bookmark');
-
-    elements.moviesList.appendChild(favoriteCardTmpl);
+    return moviesArrNew;
 };
 
-export const renderResultsFavorites = ( moviesFav, totalPages, page, isFavorite ) =>  {
-    moviesFav.forEach(el => {
-        console.log(el);
-        renderFavorite(el);
-    });
-    // renderPagination(totalPages, page);
+export const renderResultsFavorites = ( moviesFav, totalPages, page ) =>  {
+    if(moviesFav) {
+        moviesFav.forEach(el => {
+            renderFavorite(el);
+        });
+    }
+
+    renderPagination( totalPages, page );
 };

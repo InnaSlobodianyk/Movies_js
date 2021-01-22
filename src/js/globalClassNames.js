@@ -13,6 +13,7 @@ export const classNames = {
 
     sectionHeadingClass:        '.section-heading',
     sectionMovieClass:          '.section-movie',
+    sectionFavoriteClass:       '.section-favorites',
 
     trendcardClass:             '.trendcard',
     trendcardThumbClass:        '.trendcard-thumb',
@@ -56,6 +57,7 @@ export const classNames = {
     reviewRecommendDateClass:   '.movie-review__recommend-release',
     reviewRecommendRateClass:   '.movie-review__recommend-rate',
     reviewRecommendGenresClass: '.movie-review__recommend-genres',
+    reviewFavoriteIcon:         '.movie-review__icon',
 
     btnClass:                   '.btn',
     ratingActiveClass:          '.rating__active',
@@ -63,6 +65,10 @@ export const classNames = {
     ratingValueClass:           '.rating__value',
     runtimeClass:               '.runtime',
     genresClass:                '.genres',
+    commonFavoriteClass:        '.is-favorite',
+    headerFavoriteNumClass:     '.header-menu__num',
+    trendcardFavoriteIconClass: '.trendcard-icon .fa',
+    movieFavoriteIconClass:     '.movie-review__icon .fa',
 
     actorsCardTemplateID:       'actors-cards__template',
     similarMoviesTemplateID:    'similar-movies__template',

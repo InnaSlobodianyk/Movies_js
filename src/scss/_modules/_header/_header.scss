@@ -10,12 +10,21 @@
         padding: 20px 0;
     }
 
+    &--dark {
+        background: linear-gradient(to bottom,  colorOpacity($black, 0.7) 0%, colorOpacity($base-dark-grey, 1) 100%);
+    }
+
     svg path {
         fill: $white;
     }
 
     &-logo {
         max-height: 64px;
+        margin-bottom: 15px;
+
+        @include media(">=tablet") {
+            margin-bottom: 0;
+        }
     }
 
     &-menu {
@@ -35,10 +44,19 @@
                     color: $base-blue;
                 }
             }
+
+            .fa {
+                font-size: 22px;
+            }
         }
 
         &__link-name {
-            margin-left: 10px;
+            display: none;
+            
+            @include media(">=tablet") {
+                display: block;
+                margin-left: 10px;
+            }
         }
 
         &__num {

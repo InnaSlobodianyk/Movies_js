@@ -69,6 +69,7 @@ export const classNames = {
     headerFavoriteNumClass:     '.header-menu__num',
     trendcardFavoriteIconClass: '.trendcard-icon .fa',
     movieFavoriteIconClass:     '.movie-review__icon .fa',
+    favoriteIconClass:          '.favorites-icon .fa',
 
     actorsCardTemplateID:       'actors-cards__template',
     similarMoviesTemplateID:    'similar-movies__template',

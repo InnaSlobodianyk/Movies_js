@@ -250,11 +250,13 @@ if(elements.pages) {
     });
 }
 
-elements.searchForm.addEventListener('submit', e => {
-    e.preventDefault();
-    elements.moviesList.parentElement.classList.add('search-results');
-    controlSearch(1);
-});
+if(elements.moviesList) {
+    elements.searchForm.addEventListener('submit', e => {
+        e.preventDefault();
+        elements.moviesList.parentElement.classList.add('search-results');
+        controlSearch(1);
+    });
+}
 
 const loadControllers = async () => {
     state.favorites = new Favorites();

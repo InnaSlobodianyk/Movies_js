@@ -30,9 +30,9 @@ const renderMovie = ( movie, isFavorite ) => {
     movieCardTmpl.querySelector(classNames.genresClass).innerHTML = `${renderGenresNames(movie.genre_ids)}`;
 
     if(isFavorite) {
-        movieCardTmpl.querySelector('.trendcard-icon .fa').classList.add('fa-bookmark');
+        movieCardTmpl.querySelector('.trendcard__icon .fa').classList.add('fa-bookmark');
     } else {
-        movieCardTmpl.querySelector('.trendcard-icon .fa').classList.add('fa-bookmark-o');
+        movieCardTmpl.querySelector('.trendcard__icon .fa').classList.add('fa-bookmark-o');
     }
 
     elements.moviesList.appendChild(movieCardTmpl);

@@ -12,14 +12,14 @@
         <div class="container">
             <div class="row">
                 <div class="col-12 col-md-5 col-lg-3">
-                    <a href="index.html" class="header-logo d-block">
+                    <a href="index.html" class="header__logo d-block">
                         <img src="images/movierise-logo.png" alt="logo-movierise">
                     </a>
                 </div>
 
                 <div class="col-12 col-md-7 col-lg-9 d-flex align-items-center justify-content-md-end">
                     <form class="search form-inline justify-content-end">
-                        <input class="search-field form-control form-control-sm form-control-underline" type="text"
+                        <input class="search__field form-control form-control-sm form-control-underline" type="text"
                                placeholder="Search"
                                aria-label="Search">
                         <button type="submit" class="btn btn-small">
@@ -27,11 +27,11 @@
                         </button>
                     </form>
 
-                    <nav class="header-menu" role="navigation">
-                        <a href="/favorites/" class="header-menu__link">
+                    <nav class="header__menu" role="navigation">
+                        <a href="/favorites/" class="header__menu-link">
                             <i class="fa fa-bookmark"></i>
-                            <span class="header-menu__link-name">Favorites</span>
-                            <span class="header-menu__num"></span>
+                            <span class="header__menu-link-name">Favorites</span>
+                            <span class="header__menu-num"></span>
                         </a>
                     </nav>
                 </div>
@@ -39,7 +39,7 @@
         </div>
     </header>
     <main class="content">
-        <section class="section-intro trend">
+        <section class="section__intro trend">
             <div class="swiper-container">
                 <div class="swiper-wrapper">
                     <!-- Slides -->
@@ -53,7 +53,7 @@
             <section class="section">
                 <div class="row">
                     <div class="col">
-                        <h2 class="section-heading">Trending movies</h2>
+                        <h2 class="section__heading">Trending movies</h2>
                     </div>
                 </div>
 
@@ -67,38 +67,38 @@
     <template id="movie-card__template">
         <div class="col-12 col-md-4 col-lg-3">
             <figure class="trendcard">
-                <div class="trendcard-thumb">
-                    <div class="trendcard-rating"></div>
+                <div class="trendcard__thumb">
+                    <div class="trendcard__rating"></div>
 
-                    <div class="trendcard-description">
-                        <div class="trendcard-heading">
-                            <div class="trendcard-info">
-                                <a href="" class="trendcard-permalink">
-                                    <h3 class="trendcard-title"></h3>
+                    <div class="trendcard__description">
+                        <div class="trendcard__heading">
+                            <div class="trendcard__info">
+                                <a href="" class="trendcard__permalink">
+                                    <h3 class="trendcard__title"></h3>
                                 </a>
                             </div>
                         </div>
 
-                        <div class="trendcard-description-content">
+                        <div class="trendcard__description-content">
                             <p></p>
                         </div>
 
-                        <a href="" class="trendcard-btn btn btn-primary">Details</a>
+                        <a href="" class="trendcard__btn btn btn-primary">Details</a>
                     </div>
 
                 </div>
 
-                <figcaption class="trendcard-heading">
-                    <div class="trendcard-info-wrapper">
-                        <div class="trendcard-info">
-                            <a href="" class="trendcard-permalink">
-                                <h3 class="trendcard-title trendcard-title-cropped"></h3>
+                <figcaption class="trendcard__heading">
+                    <div class="trendcard__info-wrapper">
+                        <div class="trendcard__info">
+                            <a href="" class="trendcard__permalink">
+                                <h3 class="trendcard__title trendcard__title-cropped"></h3>
                             </a>
-                            <span class="trendcard-release"></span>
+                            <span class="trendcard__release"></span>
                         </div>
 
-                        <div class="trendcard-info-details">
-                            <a href="#" class="trendcard-icon favorites-icon">
+                        <div class="trendcard__info-details">
+                            <a href="#" class="trendcard__icon favorites-icon">
                                 <i class="fa "></i>
                             </a>
                         </div>

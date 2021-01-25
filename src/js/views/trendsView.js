@@ -7,7 +7,7 @@ export const renderImage = ( imageUrl, imagePath ) => {
     if(imagePath === null) {
         return ` `;
     }else {
-        return `<img src="${imageUrl}${imagePath}" alt="movie image" class="trendcard-img">`;
+        return `<img src="${imageUrl}${imagePath}" alt="movie image" class="trendcard__img">`;
     }
 };
 

@@ -29,10 +29,10 @@ const renderMovie = movie => {
     const markup = `
                     <li id="${movie.id}" class="swiper-slide" style="${imageFullUrl(imageUrl, movie.backdrop_path)}">
                         <div class="container">
-                            <div class="section-intro-wrapper">
-                                <h2 class="section-intro-title">${movie.title}</h2>
-                                <div class="section-intro-info">
-                                    <span class="section-intro-release">${calcDate(movie.release_date)}</span>
+                            <div class="section__intro-wrapper">
+                                <h2 class="section__intro-title">${movie.title}</h2>
+                                <div class="section__intro-info">
+                                    <span class="section__intro-release">${calcDate(movie.release_date)}</span>
                                     <ul class="genres">${renderGenresNames(movie.genre_ids)}</ul>
                                 </div>
                                 <p>${limitMovieTitle(movie.overview, 360)}</p>

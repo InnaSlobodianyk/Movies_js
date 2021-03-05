@@ -51,7 +51,7 @@ const renderStarIcons = (type) => {
     let markup = '';
 
     for(let i = 1; i <= 10; i++) {
-        if(type === 'base') {
+        if(type === classNames.base) {
             markup += `<i class="fa fa-star-o"></i>`;
         }else {
             markup += `<i class="fa fa-star"></i>`;
@@ -102,7 +102,7 @@ const renderTrailers = trailers => {
         const contentWrapper = elements.content;
         const trailersSection = document.createElement('div');
 
-        trailersSection.classList.add('movie-review__trailer', 'movie-review__section');
+        trailersSection.classList.add(classNames.movieTrailerSection, classNames.movieSection);
         contentWrapper.appendChild(trailersSection);
         trailersSection.innerHTML = `<h2 class="movie-review__title-second">Watch trailer</h2>`;
 
@@ -150,7 +150,7 @@ const renderCastSection = actor => {
         const contentWrapper = elements.content;
         const castSection = document.createElement('div');
 
-        castSection.classList.add('movie-review__actors', 'movie-review__section');
+        castSection.classList.add(classNames.movieActorsSection, classNames.movieSection);
         contentWrapper.appendChild(castSection);
         castSection.innerHTML = `<h2 class="movie-review__title-second">Actors</h2>`;
         castSection.innerHTML += `<ul class="movie-review__actors-wrapper scrollbar"></ul>`;
@@ -178,7 +178,7 @@ const renderSimilarSection = similarMovie => {
         const contentWrapper = elements.content;
         const similarSection = document.createElement('div');
 
-        similarSection.classList.add('movie-review__similar', 'movie-review__section');
+        similarSection.classList.add(classNames.movieSimilarSection, classNames.movieSection);
         contentWrapper.appendChild(similarSection);
         similarSection.innerHTML = `<h2 class="movie-review__title-second">More similar movies</h2>`;
         similarSection.innerHTML += `<ul class="movie-review__similar-wrapper scrollbar"></ul>`;
@@ -206,7 +206,7 @@ const renderRecommendSection = recommendMovie => {
         const contentWrapper = elements.content;
         const recommendSection = document.createElement('div');
 
-        recommendSection.classList.add('movie-review__recommend', 'movie-review__section');
+        recommendSection.classList.add(classNames.movieRecommendSection, classNames.movieSection);
         contentWrapper.appendChild(recommendSection);
         recommendSection.innerHTML = `<h2 class="movie-review__title-second">Recommended movies</h2>`;
         recommendSection.innerHTML += `<ul class="movie-review__recommend-wrapper scrollbar"></ul>`;
@@ -220,7 +220,7 @@ const renderContent = ( movie, isFavorite ) => {
     const ratingActive = movieReviewTmpl.querySelector(classNames.ratingActiveClass);
 
     movieReviewTmpl.querySelector(classNames.reviewTitleClass).innerHTML = `<span>${movie.title}</span>`;
-    movieReviewTmpl.querySelector(classNames.ratingBaseClass).innerHTML = `${renderStarIcons('base')}`;
+    movieReviewTmpl.querySelector(classNames.ratingBaseClass).innerHTML = `${renderStarIcons(classNames.base)}`;
     movieReviewTmpl.querySelector(classNames.ratingValueClass).innerHTML = `${movie.rate}`;
     movieReviewTmpl.querySelector(classNames.reviewDateClass).innerHTML = `${calcDate(movie.releaseDate)}`;
     movieReviewTmpl.querySelector(classNames.reviewCountriesCellClass).innerHTML = `${renderRes(movie.countries)}`;
@@ -228,7 +228,7 @@ const renderContent = ( movie, isFavorite ) => {
     movieReviewTmpl.querySelector(classNames.runtimeClass).innerHTML = `<span>${movie.calcRuntime()}</span>`;
     movieReviewTmpl.querySelector(classNames.reviewFavoriteIcon).dataset.hash = `${movie.id}`;
     ratingActive.style.width = `${calcRatingWidth(movie.rate)}`;
-    ratingActive.innerHTML = `${renderStarIcons('active')}`;
+    ratingActive.innerHTML = `${renderStarIcons(classNames.active)}`;
 
     if(movie.budget !== 0) {
         movieReviewTmpl.querySelector(classNames.reviewBudgetClass).innerHTML = `$ ${changeFormat(movie.budget)}`;
@@ -238,9 +238,9 @@ const renderContent = ( movie, isFavorite ) => {
     movieReviewTmpl.querySelector(classNames.reviewOverviewClass).innerHTML = `${movie.overview}`;
 
     if(isFavorite) {
-        movieReviewTmpl.querySelector(classNames.movieFavoriteIconClass).classList.add('fa-bookmark');
+        movieReviewTmpl.querySelector(classNames.movieFavoriteIconClass).classList.add(classNames.bookmark);
     } else {
-        movieReviewTmpl.querySelector(classNames.movieFavoriteIconClass).classList.add('fa-bookmark-o');
+        movieReviewTmpl.querySelector(classNames.movieFavoriteIconClass).classList.add(classNames.bookmarkO);
     }
 
     elements.content.appendChild(movieReviewTmpl);

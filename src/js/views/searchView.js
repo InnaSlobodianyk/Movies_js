@@ -30,15 +30,15 @@ const renderMovie = ( movie, isFavorite ) => {
     movieCardTmpl.querySelector(classNames.genresClass).innerHTML = `${renderGenresNames(movie.genre_ids)}`;
 
     if(isFavorite) {
-        movieCardTmpl.querySelector('.trendcard__icon .fa').classList.add('fa-bookmark');
+        movieCardTmpl.querySelector(classNames.trendcardFavoriteIconClass).classList.add(classNames.bookmark);
     } else {
-        movieCardTmpl.querySelector('.trendcard__icon .fa').classList.add('fa-bookmark-o');
+        movieCardTmpl.querySelector(classNames.trendcardFavoriteIconClass).classList.add(classNames.bookmarkO);
     }
 
     elements.moviesList.appendChild(movieCardTmpl);
 };
 
-export const renderResultsSearch = (movies, totalPages, page, isFavorite) =>  {
+export const renderResultsSearch = (movies, totalPages, page) =>  {
     movies.forEach(el => renderMovie(el));
     renderPagination(totalPages, page);
 };

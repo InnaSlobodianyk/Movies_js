@@ -34,7 +34,7 @@ export const renderFavorite = favorite => {
         favoriteCardTmpl.querySelector(classNames.trendcardDateClass).innerHTML = `${calcDate(favorite.releaseDate)}`;
         favoriteCardTmpl.querySelector(classNames.trendcardIconClass).dataset.hash = `${favorite.id}`;
         favoriteCardTmpl.querySelector(classNames.genresClass).innerHTML = `${renderGenresNames(favorite.genres)}`;
-        favoriteCardTmpl.querySelector(classNames.trendcardFavoriteIconClass).classList.add('fa-bookmark');
+        favoriteCardTmpl.querySelector(classNames.trendcardFavoriteIconClass).classList.add(classNames.bookmark);
 
         elements.moviesList.appendChild(favoriteCardTmpl);
     }

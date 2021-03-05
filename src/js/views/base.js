@@ -75,14 +75,14 @@ export const renderPagination = ( totalPages, page ) => {
     let button;
 
     if(page === firstPage && totalPages > firstPage) {
-        button = createButton(page, 'next');
+        button = createButton(page, classNames.next);
     } else if(page < totalPages) {
         button = `
-                  ${createButton(page, 'prev')}
-                  ${createButton(page, 'next')}
+                  ${createButton(page, classNames.prev)}
+                  ${createButton(page, classNames.next)}
         `;
     } else if(page === totalPages && totalPages > firstPage) {
-        button = createButton(page, 'prev');
+        button = createButton(page, classNames.prev);
     }
 
     if(typeof button !== "undefined" ) {
@@ -103,14 +103,14 @@ export const renderImage = ( imageUrl, imagePath ) => {
 };
 
 export const checkIsFavorite = ( isFavorite, id ) => {
-    const iconString = isFavorite ? 'fa-bookmark' : 'fa-bookmark-o';
+    const iconString = isFavorite ? classNames.bookmark : classNames.bookmarkO;
     const movieCard = document.getElementById(`trendcard-${id}`);
     const movieReview = document.querySelector('.movie-review .favorites-icon .fa');
 
     if(movieCard) {
-        movieCard.querySelector(classNames.favoriteIconClass).setAttribute('class', `fa ${iconString}`);
+        movieCard.querySelector(classNames.favoriteIconClass).setAttribute(classNames.classAttribute, `fa ${iconString}`);
     } else if(movieReview) {
-        movieReview.setAttribute('class', `fa ${iconString}`);
+        movieReview.setAttribute(classNames.classAttribute, `fa ${iconString}`);
     }
 };
 
@@ -124,7 +124,7 @@ export const checkMovies = ( movies, id, state ) => {
     });
 
     if(idx !== -1) {
-        const newFavorite = state.addFavorite(
+        state.addFavorite(
             id,
             movies[idx].title,
             movies[idx].overview,

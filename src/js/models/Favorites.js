@@ -1,3 +1,5 @@
+import { classNames } from "../globalClassNames";
+
 export default class Favorites {
     constructor() {
         this.favorites = [];
@@ -35,11 +37,11 @@ export default class Favorites {
     }
 
     persistData() {
-        localStorage.setItem('favorites', JSON.stringify(this.favorites));
+        localStorage.setItem(classNames.favoriteItem, JSON.stringify(this.favorites));
     }
 
     readStorage() {
-        const storage = JSON.parse(localStorage.getItem('favorites'));
+        const storage = JSON.parse(localStorage.getItem(classNames.favoriteItem));
 
         // Restoring favorites from the localStorage
         if (storage) this.favorites = storage;

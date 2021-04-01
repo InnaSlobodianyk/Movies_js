@@ -13,25 +13,17 @@
         <div class="container">
             <div class="row">
                 <div class="col-12 col-md-5 col-lg-3">
-                    <a href="../index.html" class="header-logo d-block">
+                    <a href="../index.html" class="header__logo d-block">
                         <img src="../images/movierise-logo.png" alt="logo-movierise">
                     </a>
                 </div>
 
                 <div class="col-12 col-md-7 col-lg-9 d-flex align-items-center justify-content-md-end">
-                    <form class="search form-inline justify-content-end">
-                        <input class="search-field form-control form-control-sm form-control-underline" type="text"
-                               placeholder="Search"
-                               aria-label="Search">
-                        <button type="submit" class="btn btn-small">
-                            <i class="fa fa-search text-white"></i>
-                        </button>
-                    </form>
-
-                    <nav class="menu" role="navigation">
-                        <a href="#" class="menu-link">
+                    <nav class="header__menu" role="navigation">
+                        <a href="/favorites/" class="header__menu-link">
                             <i class="fa fa-bookmark"></i>
-                            <span class="menu-link-name">Favorites</span>
+                            <span class="header__menu-link-name">Favorites</span>
+                            <span class="header__menu-num"></span>
                         </a>
                     </nav>
                 </div>
@@ -40,9 +32,9 @@
     </header>
 
     <main class="content">
-        <section class="section-intro section-movie"></section>
+        <section class="section__intro section__movie"></section>
 
-        <section class="section section-movie-review movie-review">
+        <section class="section section__movie-review movie-review is-favorite">
             <div class="container">
                 <div class="row">
                     <div class="col-12 col-md-4 col-lg-4">
@@ -61,9 +53,8 @@
     <template id="movie-review__template">
         <div class="movie-review__heading">
             <h3 class="movie-review__title"></h3>
-            <a href="#" class="favorites-icon">
-                <i class="fa fa-bookmark-o"></i>
-                <i class="fa fa-bookmark"></i>
+            <a href="#" class="movie-review__icon favorites-icon">
+                <i class="fa "></i>
             </a>
         </div>
 

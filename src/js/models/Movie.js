@@ -27,7 +27,6 @@ export default class Movie {
             this.recommendMovies = data.recommendations.results;
             this.cast = data.credits.cast;
             this.crew = data.credits.crew;
-            console.log(data);
         } catch(error) {
             console.log(error);
         }

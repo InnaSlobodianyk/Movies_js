@@ -8,7 +8,7 @@
     display: flex;
     flex-direction: column;
 
-    &-thumb {
+    &__thumb {
         height: 300px;
         overflow: hidden;
         display: flex;
@@ -20,19 +20,19 @@
 
         @include media(">=desktop") {
             &:hover {
-                .trendcard-description {
+                .trendcard__description {
                     opacity: 1;
                     visibility: visible;
                 }
 
-                .trendcard-rating {
+                .trendcard__rating {
                     display: none;
                 }
             }
         }
     }
 
-    &-description {
+    &__description {
         padding: 20px;
         border-radius: $border-radius $border-radius 0 0;
         background: colorOpacity($black, 0.8);
@@ -49,17 +49,17 @@
         visibility: hidden;
         transition: opacity $animation-speed $animation-effect, visibility $animation-speed $animation-effect;
 
-        .trendcard-heading {
+        .trendcard__heading {
             padding: 0;
             margin-bottom: 10px;
             height: auto;
         }
 
-        .trendcard-title {
+        .trendcard__title {
             color: $white;
         }
 
-        .trendcard-description-content {
+        .trendcard__description-content {
             font-size: 13px;
         }
 
@@ -68,7 +68,7 @@
         }
     }
 
-    &-info {
+    &__info {
         margin-right: 10px;
 
         &-wrapper {
@@ -82,7 +82,7 @@
         }
     }
 
-    &-icon {
+    &__icon {
         align-self: center;
         margin-bottom: 10px;
         cursor: pointer;
@@ -92,7 +92,7 @@
         }
     }
 
-    &-title {
+    &__title {
         font-size: $font-size-h3;
         font-weight: 700;
         letter-spacing: 1px;
@@ -108,7 +108,7 @@
         }
     }
 
-    &-heading {
+    &__heading {
         padding: 20px;
         @include size(100%, 130px);
         display: flex;
@@ -124,15 +124,15 @@
         }
     }
 
-    &-permalink {
+    &__permalink {
         &:hover {
-            .trendcard-title {
+            .trendcard__title {
                 color: $base-blue;
             }
         }
     }
 
-    &-genres {
+    &__genres {
         margin-bottom: 5px;
         &-item {
             display: inline-block;
@@ -143,7 +143,7 @@
         }
     }
 
-    &-rating {
+    &__rating {
         font-size: $base-font-size;
         line-height: 1;
         color: $white;
@@ -157,7 +157,7 @@
         min-width: 50px;
     }
 
-    &-release {
+    &__release {
         display: inline-block;
         margin-bottom: 10px;
     }

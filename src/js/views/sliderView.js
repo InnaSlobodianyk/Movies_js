@@ -1,6 +1,7 @@
 import { elements, calcDate, limitMovieTitle, calcRatingWidth } from "./base";
 import { imageUrl } from "../config";
 import { renderGenresNames } from "./genreView";
+import {classNames} from "../globalClassNames";
 
 const imageFullUrl = ( imageUrl, imagePath ) => {
     if(imagePath === null) {
@@ -15,7 +16,7 @@ const renderStarIcons = (type) => {
     let markup = '';
 
     for(let i = 1; i <= 10; i++) {
-        if(type === 'base') {
+        if(type === classNames.base) {
             markup += `<i class="fa fa-star-o"></i>`;
         }else {
             markup += `<i class="fa fa-star"></i>`;
@@ -29,17 +30,17 @@ const renderMovie = movie => {
     const markup = `
                     <li id="${movie.id}" class="swiper-slide" style="${imageFullUrl(imageUrl, movie.backdrop_path)}">
                         <div class="container">
-                            <div class="section-intro-wrapper">
-                                <h2 class="section-intro-title">${movie.title}</h2>
-                                <div class="section-intro-info">
-                                    <span class="section-intro-release">${calcDate(movie.release_date)}</span>
+                            <div class="section__intro-wrapper">
+                                <h2 class="section__intro-title">${movie.title}</h2>
+                                <div class="section__intro-info">
+                                    <span class="section__intro-release">${calcDate(movie.release_date)}</span>
                                     <ul class="genres">${renderGenresNames(movie.genre_ids)}</ul>
                                 </div>
                                 <p>${limitMovieTitle(movie.overview, 360)}</p>
                                 <div class="rating">
                                     <div class="rating__wrapper">
-                                        <div class="rating__base">${renderStarIcons('base')}</div>
-                                        <div class="rating__active" style="width: ${calcRatingWidth(movie.vote_average)};">${renderStarIcons('active')}</div>
+                                        <div class="rating__base">${renderStarIcons(classNames.base)}</div>
+                                        <div class="rating__active" style="width: ${calcRatingWidth(movie.vote_average)};">${renderStarIcons(classNames.active)}</div>
                                     </div>
                                     <span class="rating__value">${movie.vote_average}</span>
                                 </div>

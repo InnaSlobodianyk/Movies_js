@@ -9,12 +9,9 @@
     <li>user has an ability to edit the favorite movies list on the Favorites page (delete movies from the list)</li>
 </ul>
 
-<h2>Task</h2>
-<a href="https://redmine.codeit.com.ua/issues/53452" target="_blank">https://redmine.codeit.com.ua/issues/53452</a>
-
 <h2>Installation</h2>
 <ol>
-    <li>Clone repository <code>https://gitlab.codeit.com.ua/InnaBondarenko/movies.git</code></li>
+    <li>Clone repository</li>
     <li>From the root directory run command <code>npm install</code> (this'll install node_modules)</li>
     <li>Run command <code>npm run build</code> to compile files to dist/ directory</li>
     <li>To start local development with auto-watcher run command <code>npm run start</code></li>

@@ -1,3 +1,5 @@
+@use "../../_base/shared" as *;
+
 .movie-review {
     &__img-wrapper {
         overflow: hidden;

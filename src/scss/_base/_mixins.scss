@@ -4,6 +4,8 @@
   @include add-icon("\2120");
 */
 
+@use "../_variables/variables" as *;
+
 @mixin add-icon($icon) {
 	content: $icon;
 	font-family: $base-font-icomoon;

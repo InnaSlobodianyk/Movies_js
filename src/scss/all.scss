@@ -1,54 +1,25 @@
-@import "_base/grid";
+@use "_base/grid" as grid;
 
 //Importing Bootstrap scss
-@import "../../node_modules/bootstrap/scss/bootstrap";
-
+@use "../../node_modules/bootstrap/scss/bootstrap" with (
+  $grid-breakpoints: grid.$grid-breakpoints,
+  $container-max-widths: grid.$container-max-widths
+);
 //Importing Font Awesome scss
-@import "../../node_modules/font-awesome/scss/font-awesome";
+@import "../../node_modules/font-awesome/css/font-awesome.min.css";
 
 // Importing Swiper slider
 @import "../../node_modules/swiper/css/swiper.min.css";
 
-$breakpoints: (
-        'xs-phone': 320px,
-        'phone': 480px,
-        'tablet': 768px,
-        'desktop': 992px,
-        'large': 1024px,
-        'widescreen': 1200px,
-        'wider': 1400px
-);
-
-// keywords
-$media-expressions: (
-        'screen': 'screen',
-        'print': 'print',
-        'handheld': 'handheld',
-        'landscape': '(orientation: landscape)',
-        'portrait': '(orientation: portrait)',
-        'retina2x': '(-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi)',
-        'retina3x': '(-webkit-min-device-pixel-ratio: 2.5), (min-resolution: 240dpi)'
-);
-
-// Importing Variables
-@import "_variables/variables";
-
-// Importing Normalize styles
+// Project styles (legacy import order)
 @import "_base/normalize";
-
-// Importing Base
-@import '_base/functions';
-@import '_base/mixins';
-@import '_base/include-media';
 @import "_base/base";
 @import "_base/classes";
 
-// Importing Elements
 @import "_elements/buttons";
 @import "_elements/pagination";
 @import "_elements/forms";
 
-// Importing Modules
 @import "_modules/_header/header";
 @import "_modules/_sections/sections";
 @import "_modules/_sliders/sliders";
